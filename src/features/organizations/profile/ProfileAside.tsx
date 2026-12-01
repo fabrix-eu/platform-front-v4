@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { AtSign, Globe, Link2, Mail, Phone } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import type { OrganizationProfile } from "../types";
+import type { OrganizationProfile, SocialNetwork } from "../types";
 import { PositionCard } from "./PositionCard";
 
 const withProtocol = (url: string) => (/^https?:\/\//i.test(url) ? url : `https://${url}`);
@@ -21,9 +21,18 @@ function ContactLink({ href, icon, children, external }: { href: string; icon: R
   );
 }
 
+const SOCIAL_NAMES: Record<SocialNetwork, string> = {
+  facebook: "Facebook",
+  x: "X (Twitter)",
+  pinterest: "Pinterest",
+  youtube: "YouTube",
+  tiktok: "TikTok",
+};
+
 // Contact details, what it does, the networks that follow it — each card only when there is something to say.
 export function ProfileAside({ org }: { org: OrganizationProfile }) {
-  const hasContact = org.website || org.email || org.phone || org.linkedin || org.instagram;
+  const socials = (Object.keys(SOCIAL_NAMES) as SocialNetwork[]).filter((network) => org.social_links?.[network]);
+  const hasContact = org.website || org.email || org.phone || org.linkedin || org.instagram || socials.length > 0;
   const icon = "size-4";
 
   return (
@@ -37,6 +46,11 @@ export function ProfileAside({ org }: { org: OrganizationProfile }) {
             {org.phone && <ContactLink href={`tel:${org.phone}`} icon={<Phone className={icon} />}>{org.phone}</ContactLink>}
             {org.linkedin && <ContactLink href={withProtocol(org.linkedin)} icon={<Link2 className={icon} />} external>LinkedIn</ContactLink>}
             {org.instagram && <ContactLink href={withProtocol(org.instagram)} icon={<AtSign className={icon} />} external>Instagram</ContactLink>}
+            {socials.map((network) => (
+              <ContactLink key={network} href={withProtocol(org.social_links[network]!)} icon={<Link2 className={icon} />} external>
+                {SOCIAL_NAMES[network]}
+              </ContactLink>
+            ))}
           </div>
         </Card>
       )}

@@ -5,6 +5,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { organizationProfileQueryOptions } from "../api";
 import type { OrganizationProfile } from "../types";
+import { CustomTaxonomiesSection } from "./CustomTaxonomiesSection";
 import { OrgListingsSection } from "./OrgListingsSection";
 import { ProfileAside } from "./ProfileAside";
 import { ProfileHeader } from "./ProfileHeader";
@@ -35,6 +36,7 @@ export function ProfileBody({ org, isMember }: { org: OrganizationProfile; isMem
         <OrgListingsSection org={org} isMember={isMember} />
         <PhotosSection photos={org.organization_photos} />
         <ConnectionsSection org={org} />
+        <CustomTaxonomiesSection taxonomies={org.custom_taxonomies ?? []} />
       </div>
       <ProfileAside org={org} />
     </div>

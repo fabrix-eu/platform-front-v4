@@ -29,6 +29,24 @@ export interface OrganizationRelation {
   description: string | null;
 }
 
+export type SocialNetwork = "facebook" | "x" | "pinterest" | "youtube" | "tiktok";
+
+export interface CustomTaxonomyTerm {
+  id: string;
+  label: string;
+  parent_id: string | null;
+}
+
+/** A custom taxonomy on a profile: its dimensions, each with the organisation's terms, parents first. */
+export interface CustomTaxonomy {
+  key: string;
+  name: string;
+  source_url: string | null;
+  /** The organisation's own page in that directory, when it came from it. */
+  organization_url: string | null;
+  dimensions: { key: string; label: string; terms: CustomTaxonomyTerm[] }[];
+}
+
 /** GET /organizations/:id — OrganizationBlueprint :extended view (public, no auth). */
 export interface OrganizationProfile {
   id: string;
@@ -46,6 +64,13 @@ export interface OrganizationProfile {
   phone: string | null;
   linkedin: string | null;
   instagram: string | null;
+  /** Networks without a column of their own: facebook, x, pinterest, youtube, tiktok. */
+  social_links: Partial<Record<SocialNetwork, string>>;
+  /** The directory it was imported from ("uit"), and its page there. */
+  source: string | null;
+  source_url: string | null;
+  /** Other directories' classifications of it (the UIT's markets, materials…). */
+  custom_taxonomies: CustomTaxonomy[];
   claimed: boolean;
   relations_count: number;
   legal_form: string | null;
