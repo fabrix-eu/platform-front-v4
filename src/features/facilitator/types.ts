@@ -1,3 +1,5 @@
+import type { OrganizationProfile } from "@/features/organizations/types";
+
 /** A facilitator network: the shared CRM over the organisations it follows. */
 export interface Network {
   id: string;
@@ -71,6 +73,40 @@ export interface NetworkOrganization {
   organization: NetworkOrganizationOrg;
   added_by: { id: string; name: string } | null;
 }
+
+/** What an import kept of the organisation's listing elsewhere (contact name, fax, brands…). */
+export interface ImportRecord {
+  contact_name?: string;
+  fax?: string;
+  emails?: string[];
+  websites?: string[];
+  brands?: string[];
+  labels?: string[];
+  [key: string]: unknown;
+}
+
+/** Figures the editor keeps within the organisation's team — sent only while it is unclaimed. */
+export interface PrivateFigures {
+  number_of_workers: number | null;
+  fte: number | null;
+  turnover: number | null;
+  turnover_band: string | null;
+  development_stage: string | null;
+  nace_code: string | null;
+  secondary_nace_codes: string[] | null;
+  reach_nearby_pct: number | null;
+  reach_region_pct: number | null;
+  reach_continent_pct: number | null;
+  reach_world_pct: number | null;
+}
+
+/** GET /networks/:slug/organizations/:id — the organisation as a facilitator sees it. */
+export type RecordOrganization = OrganizationProfile & {
+  import_record: ImportRecord;
+  private_figures: PrivateFigures | null;
+};
+
+export type NetworkOrganizationRecord = Omit<NetworkOrganization, "organization"> & { organization: RecordOrganization };
 
 export interface NetworkTask {
   id: string;

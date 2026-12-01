@@ -15,6 +15,43 @@ export function groupTerms(terms: CustomTaxonomyTerm[]) {
     .map((root) => ({ root, below: terms.filter((t) => t.id !== root.id && rootOf.get(t.id) === root.id) }));
 }
 
+/** One taxonomy's dimensions with the organisation's terms, and a link to its listing there. */
+export function CustomTaxonomyBody({ taxonomy }: { taxonomy: CustomTaxonomy }) {
+  return (
+    <>
+      <dl className="space-y-5">
+        {taxonomy.dimensions.map((dimension) => (
+          <div key={dimension.key}>
+            <dt className="text-fx-small font-bold text-fx-ink2">{dimension.label}</dt>
+            <dd className="mt-2 space-y-2">
+              {groupTerms(dimension.terms).map(({ root, below }) => (
+                <div key={root.id} className="flex flex-wrap items-baseline gap-x-2 gap-y-1.5">
+                  <span className="text-fx-body text-fx-ink">{root.label}</span>
+                  {below.map((term) => (
+                    <span key={term.id} className="rounded-full bg-fx-slate-soft px-2.5 py-0.5 text-fx-small text-fx-ink2">
+                      {term.label}
+                    </span>
+                  ))}
+                </div>
+              ))}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      {taxonomy.organization_url && (
+        <a
+          href={taxonomy.organization_url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-6 inline-flex items-center gap-1.5 text-fx-small text-fx-muted hover:text-fx-emphasis"
+        >
+          See the listing in this directory <ExternalLink className="size-3.5" />
+        </a>
+      )}
+    </>
+  );
+}
+
 // How another directory classifies the organisation (the UIT's markets, materials,
 // activities…), kept in its own words next to Fabrix's position in the value chain.
 export function CustomTaxonomiesSection({ taxonomies }: { taxonomies: CustomTaxonomy[] }) {
@@ -22,35 +59,7 @@ export function CustomTaxonomiesSection({ taxonomies }: { taxonomies: CustomTaxo
     <>
       {taxonomies.map((taxonomy) => (
         <ProfileSection key={taxonomy.key} title={taxonomy.name}>
-          <dl className="space-y-5">
-            {taxonomy.dimensions.map((dimension) => (
-              <div key={dimension.key}>
-                <dt className="text-fx-small font-bold text-fx-ink2">{dimension.label}</dt>
-                <dd className="mt-2 space-y-2">
-                  {groupTerms(dimension.terms).map(({ root, below }) => (
-                    <div key={root.id} className="flex flex-wrap items-baseline gap-x-2 gap-y-1.5">
-                      <span className="text-fx-body text-fx-ink">{root.label}</span>
-                      {below.map((term) => (
-                        <span key={term.id} className="rounded-full bg-fx-slate-soft px-2.5 py-0.5 text-fx-small text-fx-ink2">
-                          {term.label}
-                        </span>
-                      ))}
-                    </div>
-                  ))}
-                </dd>
-              </div>
-            ))}
-          </dl>
-          {taxonomy.organization_url && (
-            <a
-              href={taxonomy.organization_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-1.5 text-fx-small text-fx-muted hover:text-fx-emphasis"
-            >
-              See the listing in this directory <ExternalLink className="size-3.5" />
-            </a>
-          )}
+          <CustomTaxonomyBody taxonomy={taxonomy} />
         </ProfileSection>
       ))}
     </>

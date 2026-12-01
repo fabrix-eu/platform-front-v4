@@ -87,6 +87,7 @@ export interface OrganizationProfile {
   value_chain_stages: string[];
   support_roles: string[];
   support_roles_other: string | null;
+  sectors: string[];
   materials: string[];
   certifications: string[];
   video_urls: string[];

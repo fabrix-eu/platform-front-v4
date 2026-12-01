@@ -55,6 +55,25 @@ export const MATERIAL_SUGGESTIONS = [
   "Pre-consumer offcuts",
 ];
 
+// The sectors an organisation is in (Organization::SECTORS) — set by imports, not asked yet.
+export const SECTORS: SelectOption[] = [
+  { value: "textile_clothing", label: "Textile & clothing" },
+  { value: "footwear_leather", label: "Footwear & leather" },
+  { value: "home_textiles_furniture", label: "Home textiles & furniture" },
+  { value: "technical_textiles", label: "Technical textiles" },
+  { value: "fashion_retail", label: "Fashion retail" },
+  { value: "waste_recycling", label: "Waste & recycling" },
+  { value: "logistics", label: "Logistics" },
+  { value: "education_research", label: "Education & research" },
+  { value: "public_sector", label: "Public sector" },
+  { value: "finance_business", label: "Finance & business" },
+  { value: "digital", label: "Digital" },
+  { value: "other", label: "Other" },
+];
+
+/** The label of a key in one of these lists, or the value as typed. */
+export const optionLabel = (options: SelectOption[], value: string) => options.find((o) => o.value === value)?.label ?? value;
+
 // Known certifications travel as keys; any other one is kept as typed.
 export const CERTIFICATIONS: SelectOption[] = [
   { value: "gots", label: "GOTS" },
