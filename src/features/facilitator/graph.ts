@@ -8,6 +8,7 @@ export interface GraphPayload {
     /** The CRM record's id — what the sheet is opened with. */
     id: string;
     organization_id: string;
+    slug: string | null;
     name: string;
     kind: string | null;
     image_url: string | null;
@@ -27,6 +28,7 @@ export interface GraphPayload {
 export interface GraphNode {
   /** The organisation's id: links point at organisations, not at CRM records. */
   id: string;
+  /** Where its record page is: the organisation's slug, else the record's id. */
   recordId: string;
   name: string;
   kind: string | null;
@@ -59,7 +61,7 @@ export function toGraph(payload: GraphPayload | undefined): { nodes: GraphNode[]
 
   const nodes: GraphNode[] = payload.nodes.map((node) => ({
     id: node.organization_id,
-    recordId: node.id,
+    recordId: node.slug || node.id,
     name: node.name,
     kind: node.kind,
     workers: node.number_of_workers,

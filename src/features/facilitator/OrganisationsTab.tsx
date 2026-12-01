@@ -10,7 +10,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { InfiniteScrollSentinel } from "@/features/explore/InfiniteScrollSentinel";
-import { networkOrganizationsMapQueryOptions, networkOrganizationsQueryOptions } from "./api";
+import { networkOrganizationsMapQueryOptions, networkOrganizationsQueryOptions, recordAddress } from "./api";
 import { NetworkMap } from "./NetworkMap";
 import { OrganisationFilters, ViewToggle } from "./OrganisationFilters";
 import { OrganisationsTable } from "./OrganisationsTable";
@@ -46,7 +46,7 @@ function Cards({ networkSlug, records }: { networkSlug: string; records: Network
             <div className="min-w-0 flex-1">
               <Link
                 to="/facilitator/$networkSlug/organizations/$recordId"
-                params={{ networkSlug, recordId: record.id }}
+                params={{ networkSlug, recordId: recordAddress(record) }}
                 preload="intent"
                 className="block truncate text-fx-body font-bold text-fx-ink hover:text-fx-emphasis"
               >
