@@ -13,6 +13,10 @@ import type {
 /** Everything under one network, so a change refreshes the whole dashboard. */
 export const networkKey = (slug: string) => ["network", slug];
 
+/** The record page's address: the organisation's slug (…/organizations/acme), else the record's id. */
+export const recordAddress = (record: { id: string; organization: { slug: string | null } }) =>
+  record.organization.slug || record.id;
+
 export const networkQueryOptions = (slug: string) =>
   queryOptions({
     queryKey: [...networkKey(slug), "detail"],

@@ -2,6 +2,7 @@ import { CheckCircle2, Plus } from "lucide-react";
 import { Banner } from "@/components/ui/Banner";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import type { Added } from "./api";
+import { recordAddress } from "../api";
 
 interface AddedStepProps {
   networkSlug: string;
@@ -28,7 +29,7 @@ export function AddedStep({ networkSlug, added, invited, onAddAnother }: AddedSt
         </Banner>
       )}
       <div className="mt-8 flex flex-wrap justify-center gap-3">
-        <ButtonLink to="/facilitator/$networkSlug/organizations/$recordId" params={{ networkSlug, recordId: added.record.id }}>
+        <ButtonLink to="/facilitator/$networkSlug/organizations/$recordId" params={{ networkSlug, recordId: recordAddress(added.record) }}>
           Open its record
         </ButtonLink>
         <Button variant="ghost" onClick={onAddAnother}>

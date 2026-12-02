@@ -2,6 +2,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { TabLink, TabList } from "@/components/ui/Tabs";
 import { networkQueryOptions } from "./api";
+import { InsightsTab } from "./insights/InsightsTab";
 import { OrganisationsTab } from "./OrganisationsTab";
 import { OverviewTab } from "./OverviewTab";
 import { SettingsTab } from "./SettingsTab";
@@ -46,6 +47,7 @@ export function NetworkDashboardPage({ networkSlug, search, onSearchChange }: Ne
 
       {tab === "overview" && <OverviewTab network={network} />}
       {tab === "organisations" && <OrganisationsTab network={network} search={search} onChange={onSearchChange} />}
+      {tab === "insights" && <InsightsTab network={network} />}
       {tab === "tasks" && <TasksTab network={network} filter={search.tasks ?? "open"} onFilterChange={(next) => onSearchChange({ tasks: next })} />}
       {tab === "team" && <TeamTab network={network} />}
       {tab === "settings" && <SettingsTab network={network} />}

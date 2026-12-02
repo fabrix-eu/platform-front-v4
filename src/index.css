@@ -190,6 +190,7 @@
   }
 
   .fx-pin-selected {
+    z-index: 1;
     border-color: var(--color-fx-emphasis);
     background-color: var(--color-fx-emphasis);
     color: var(--color-fx-emphasis-ink);
@@ -198,4 +199,22 @@
   .fx-pin-selected .fx-pin-dot {
     background-color: var(--color-fx-emphasis-ink);
   }
+}
+
+/* The card above a selected pin (PointPopup). Outside any layer, or MapLibre's own
+   unlayered stylesheet would win: the card brings its own surface, and needs no tip.
+   Above the legend, which is at z-10. */
+.fx-map-popup.maplibregl-popup {
+  z-index: 11;
+}
+
+.fx-map-popup .maplibregl-popup-content {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  font-family: var(--font-fx-text);
+}
+
+.fx-map-popup .maplibregl-popup-tip {
+  display: none;
 }

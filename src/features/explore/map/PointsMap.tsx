@@ -3,7 +3,9 @@ import { GeoJSONSource, LngLatBounds, Map as MapLibreMap, Marker, NavigationCont
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { ResolvedLocation } from "@/features/explore/location";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { cn } from "@/lib/utils";
 import { circlePolygon, nearestCoords, token } from "./mapTokens";
+import { PointPopup } from "./PointPopup";
 
 // Carto Positron: a quiet grey basemap, free and keyless, so the markers are the only
 // thing with weight on the page.
@@ -31,14 +33,17 @@ interface PointsMapProps {
   /** Where to look from when no radius is drawn: the map opens on what is closest to it. */
   focus?: { lon: number; lat: number } | null;
   selectedId?: string | null;
-  onSelect: (id: string) => void;
+  /** Null when the card is dismissed. */
+  onSelect: (id: string | null) => void;
   /** The covered-area circle. Defaults to the emphasis token, as the explore pages use it. */
   areaColor?: string;
   areaOpacity?: number;
   /** Top-left, over the map. */
   legend?: ReactNode;
-  /** The card of whatever is selected. */
+  /** What the selected point's card says: shown in a popup above its pin. */
   children?: ReactNode;
+  /** The map's height, when the default is not the right one. */
+  className?: string;
   emptyTitle: string;
   emptyDescription: string;
 }
@@ -59,11 +64,12 @@ function pill(point: MapPoint, onClick: () => void): HTMLElement {
 }
 
 /** The map the explore pages share: one pill per point, no clusters. */
-export function PointsMap({ points, location, focus, selectedId, onSelect, legend, children, emptyTitle, emptyDescription, areaColor, areaOpacity = 0.06 }: PointsMapProps) {
+export function PointsMap({ points, location, focus, selectedId, onSelect, legend, children, emptyTitle, emptyDescription, areaColor, areaOpacity = 0.06, className }: PointsMapProps) {
   const container = useRef<HTMLDivElement>(null);
   const map = useRef<MapLibreMap | null>(null);
   const markers = useRef<Marker[]>([]);
-  const [ready, setReady] = useState(false);
+  const [loaded, setLoaded] = useState<MapLibreMap | null>(null);
+  const ready = loaded !== null;
   const ring = useMemo(() => areaColor ?? token("--color-fx-emphasis", "#6c4cf1"), [areaColor]);
   // Plain numbers, so that the effects below run when the place changes and not each
   // time a parent renders a new object: reframing would undo the visitor's own panning.
@@ -75,7 +81,11 @@ export function PointsMap({ points, location, focus, selectedId, onSelect, legen
   const drawMarkers = useCallback(
     (instance: MapLibreMap) => {
       const bounds = instance.getBounds();
-      const visible = points.filter((point) => bounds.contains([point.lon, point.lat])).slice(0, MAX_MARKERS);
+      // The selected one first: its card must not outlive its pin when there are too many.
+      const visible = points
+        .filter((point) => bounds.contains([point.lon, point.lat]))
+        .sort((a, b) => Number(b.id === selectedId) - Number(a.id === selectedId))
+        .slice(0, MAX_MARKERS);
 
       for (const marker of markers.current) marker.remove();
       markers.current = visible.map((point) => {
@@ -99,7 +109,7 @@ export function PointsMap({ points, location, focus, selectedId, onSelect, legen
     });
     map.current = instance;
     instance.addControl(new NavigationControl({ showCompass: false }), "top-right");
-    instance.on("load", () => setReady(true));
+    instance.on("load", () => setLoaded(instance));
     // A basemap that fails (no WebGL, tiles refused) would otherwise fail in silence.
     instance.on("error", (event) => console.error("[map]", event.error?.message ?? event));
     if (import.meta.env.DEV) (window as unknown as { __fxMap?: MapLibreMap }).__fxMap = instance;
@@ -109,7 +119,7 @@ export function PointsMap({ points, location, focus, selectedId, onSelect, legen
       markers.current = [];
       instance.remove();
       map.current = null;
-      setReady(false);
+      setLoaded(null);
     };
   }, []);
 
@@ -162,11 +172,18 @@ export function PointsMap({ points, location, focus, selectedId, onSelect, legen
     instance.fitBounds(bounds, { padding: 64, maxZoom: area ? 13 : 11, duration: 600 });
   }, [ready, points, area, areaLon, areaLat, radius, focusLon, focusLat]);
 
+  const selected = points.find((point) => point.id === selectedId);
+  const close = useCallback(() => onSelect(null), [onSelect]);
+
   return (
-    <div className="relative h-[70vh] min-h-[420px] overflow-hidden rounded-fx-lg border border-fx-line bg-fx-panel">
+    <div className={cn("relative h-[70vh] min-h-[420px] overflow-hidden rounded-fx-lg border border-fx-line bg-fx-panel", className)}>
       <div ref={container} className="size-full" data-testid="points-map" data-ready={ready} />
       {points.length > 0 && legend}
-      {children}
+      {loaded && selected && children && (
+        <PointPopup key={selected.id} map={loaded} lon={selected.lon} lat={selected.lat} onClose={close}>
+          {children}
+        </PointPopup>
+      )}
       {points.length === 0 && (
         <div className="absolute inset-0 z-10 flex items-center justify-center bg-fx-paper/80 p-6">
           <EmptyState title={emptyTitle} description={emptyDescription} />
