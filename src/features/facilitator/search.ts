@@ -1,12 +1,13 @@
 import { z } from "zod";
 
-export const NETWORK_TABS = ["overview", "organisations", "tasks", "team", "settings"] as const;
+export const NETWORK_TABS = ["overview", "organisations", "insights", "tasks", "team", "settings"] as const;
 
 export type NetworkTab = (typeof NETWORK_TABS)[number];
 
 export const TAB_LABELS: Record<NetworkTab, string> = {
   overview: "Overview",
   organisations: "Organisations",
+  insights: "Insights",
   tasks: "Tasks",
   team: "Team",
   settings: "Settings",

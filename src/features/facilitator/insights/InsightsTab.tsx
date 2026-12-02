@@ -1,0 +1,34 @@
+import { useQuery } from "@tanstack/react-query";
+import { Banner } from "@/components/ui/Banner";
+import type { Network } from "../types";
+import { networkInsightsQueryOptions } from "./api";
+import { CompositionSection } from "./CompositionSection";
+import { PartnershipsSection } from "./PartnershipsSection";
+import { SummarySection } from "./SummarySection";
+import { ValueChainSection } from "./ValueChainSection";
+
+/**
+ * Understand the network: what it is made of, how it covers the value chain, and
+ * who could work with whom. A draft read from the records as they are — it gets
+ * sharper as the data is completed.
+ */
+export function InsightsTab({ network }: { network: Network }) {
+  const insights = useQuery(networkInsightsQueryOptions(network.slug));
+
+  if (insights.isPending) return <p className="mt-8 text-fx-small text-fx-muted">Reading the network…</p>;
+  if (insights.isError) return <Banner tone="danger" className="mt-8">The insights could not be computed. Try again in a moment.</Banner>;
+
+  const data = insights.data;
+  if (data.summary.organizations === 0) {
+    return <p className="mt-8 text-fx-body text-fx-ink2">Follow organisations first: the insights are read from them.</p>;
+  }
+
+  return (
+    <div className="pb-12">
+      <SummarySection insights={data} />
+      <CompositionSection insights={data} />
+      <ValueChainSection insights={data} />
+      <PartnershipsSection networkSlug={network.slug} links={data.partnerships} />
+    </div>
+  );
+}
