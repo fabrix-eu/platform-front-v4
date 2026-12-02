@@ -126,9 +126,7 @@ export function OrganisationsTab({ network, search, onChange }: OrganisationsTab
           action={hasOrgFilters(search) ? undefined : <AddButton networkSlug={network.slug} />}
         />
       ) : view === "map" ? (
-        <div className="h-[32rem] overflow-hidden rounded-fx-lg border border-fx-line">
-          <NetworkMap network={network} records={records} />
-        </div>
+        <NetworkMap network={network} records={records} />
       ) : (
         <>
           {view === "table" ? (
