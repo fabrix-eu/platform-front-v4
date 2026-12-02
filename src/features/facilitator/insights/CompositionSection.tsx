@@ -1,3 +1,4 @@
+import { circularLabel } from "../circular";
 import { CERTIFICATIONS, optionLabel, SECTORS } from "@/features/organizations/editor/sections/profileOptions";
 import type { NetworkInsights } from "./api";
 import { BarList } from "./BarList";
@@ -13,7 +14,7 @@ const SIZE_LABELS: Record<string, string> = {
 /** What the network is made of: kinds of actor, sectors, sizes, materials — and each directory's own lens. */
 export function CompositionSection({ insights }: { insights: NetworkInsights }) {
   const total = insights.summary.organizations;
-  const { kinds, sectors, sizes, materials, certifications, custom_taxonomies: taxonomies } = insights.composition;
+  const { kinds, sectors, sizes, materials, certifications, circular_practices: circular, custom_taxonomies: taxonomies } = insights.composition;
   const knownSizes = sizes.filter((s) => s.key !== "unknown").reduce((sum, s) => sum + s.count, 0);
 
   return (
@@ -25,11 +26,19 @@ export function CompositionSection({ insights }: { insights: NetworkInsights }) 
           title="Size"
           total={total}
           rows={sizes.map((s) => ({ key: s.key, label: SIZE_LABELS[s.key] ?? s.key, count: s.count, muted: s.key === "unknown" }))}
-          footnote={knownSizes < total / 2 ? "Most headcounts are unknown: read this as a first sketch, not the network's shape." : undefined}
+          footnote={knownSizes < total / 2 ? "Most sizes are unknown: read this as a first sketch, not the network's shape." : undefined}
         />
         <BarList title="Sectors" total={total} rows={sectors.map((s) => ({ key: s.key, label: optionLabel(SECTORS, s.key), count: s.count }))} footnote="An organisation can be in several sectors." />
         <BarList title="Materials worked" total={total} rows={materials.map((m) => ({ key: m.key, label: m.key, count: m.count }))} />
         <BarList title="Labels & certifications" total={total} rows={certifications.map((c) => ({ key: c.key, label: optionLabel(CERTIFICATIONS, c.key), count: c.count }))} />
+        {circular.length > 0 && (
+          <BarList
+            title="Circular practices mentioned"
+            total={total}
+            rows={circular.map((c) => ({ key: c.key, label: circularLabel(c.key), count: c.count }))}
+            footnote="Read on the organisations' own websites: a lead to follow up, not a proof."
+          />
+        )}
       </div>
 
       {taxonomies.map((taxonomy) => (

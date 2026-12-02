@@ -24,7 +24,7 @@ export function SummarySection({ insights }: { insights: NetworkInsights }) {
         <Figure value={total} label="Organisations followed" detail={`${summary.located} located on the map`} />
         <Figure value={summary.on_platform} label="On FABRIX" detail={`${share(summary.on_platform, total)} have claimed their profile`} />
         <Figure value={summary.relations} label="Declared relations" detail={`${summary.isolated} organisations with none yet`} />
-        <Figure value={summary.with_size} label="With a known headcount" detail={`${share(summary.with_size, total)} of the network`} />
+        <Figure value={summary.with_size} label="With a known size" detail={`${share(summary.with_size, total)} of the network`} />
       </div>
 
       <Card className="mt-4 p-5">
