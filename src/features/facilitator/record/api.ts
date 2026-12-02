@@ -1,7 +1,7 @@
 import { queryOptions } from "@tanstack/react-query";
 import { api, type Paginated } from "@/lib/api";
 import { networkKey } from "../api";
-import type { ContactPoint, NetworkOrganization, OrgPerson } from "../types";
+import type { ContactPoint, NetworkOrganization, NetworkOrganizationRecord, OrgPerson } from "../types";
 
 export const recordKey = (slug: string, id: string) => [...networkKey(slug), "record", id];
 
@@ -9,7 +9,7 @@ export const recordKey = (slug: string, id: string) => [...networkKey(slug), "re
 export const networkOrganizationQueryOptions = (slug: string, id: string) =>
   queryOptions({
     queryKey: recordKey(slug, id),
-    queryFn: () => api.get<NetworkOrganization>(`/networks/${slug}/organizations/${id}`),
+    queryFn: () => api.get<NetworkOrganizationRecord>(`/networks/${slug}/organizations/${id}`),
   });
 
 /** The fields only this network sees: health, notes, needs, business figures. */

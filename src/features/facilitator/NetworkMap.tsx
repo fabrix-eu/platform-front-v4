@@ -10,6 +10,7 @@ import { Avatar } from "@/components/ui/Avatar";
 import { Badge } from "@/components/ui/Badge";
 import { positionLabel } from "@/features/organizations/position";
 import { HEALTH_LABELS, HEALTH_TONES, type Network, type NetworkOrganization } from "./types";
+import { recordAddress } from "./api";
 
 /** Health is the facilitator's own reading, so it is what the pins carry. */
 function healthColour(health: string): string {
@@ -132,7 +133,7 @@ export function NetworkMap({ network, records }: { network: Network; records: Ne
             <div className="min-w-0">
               <Link
                 to="/facilitator/$networkSlug/organizations/$recordId"
-                params={{ networkSlug: network.slug, recordId: selected.id }}
+                params={{ networkSlug: network.slug, recordId: recordAddress(selected) }}
                 preload="intent"
                 className="block text-fx-heading text-fx-ink hover:text-fx-emphasis"
               >

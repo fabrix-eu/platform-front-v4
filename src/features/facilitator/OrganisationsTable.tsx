@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/Badge";
 import { positionLabel } from "@/features/organizations/position";
 import { HEALTH_LABELS, HEALTH_TONES, type NetworkOrganization } from "./types";
 import { asNeeds, NEED_OPTIONS } from "./record/needs";
+import { recordAddress } from "./api";
 
 const TH = "whitespace-nowrap px-3 py-2.5 text-left font-fx-display text-fx-label text-fx-muted uppercase";
 const TD = "px-3 py-3 align-middle";
@@ -50,7 +51,7 @@ export function OrganisationsTable({ networkSlug, records }: { networkSlug: stri
                     <div className="min-w-0">
                       <Link
                         to="/facilitator/$networkSlug/organizations/$recordId"
-                        params={{ networkSlug, recordId: record.id }}
+                        params={{ networkSlug, recordId: recordAddress(record) }}
                         preload="intent"
                         className="block truncate font-bold text-fx-ink hover:text-fx-emphasis"
                       >
