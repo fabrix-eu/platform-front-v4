@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Banner } from "@/components/ui/Banner";
 import type { Network } from "../types";
 import { networkInsightsQueryOptions } from "./api";
+import { AlertsCard } from "./AlertsCard";
 import { CompositionSection } from "./CompositionSection";
 import { PartnershipsSection } from "./PartnershipsSection";
 import { SummarySection } from "./SummarySection";
@@ -26,6 +27,7 @@ export function InsightsTab({ network }: { network: Network }) {
   return (
     <div className="pb-12">
       <SummarySection insights={data} />
+      <AlertsCard networkSlug={network.slug} alerts={data.alerts} />
       <CompositionSection insights={data} />
       <ValueChainSection insights={data} />
       <PartnershipsSection networkSlug={network.slug} links={data.partnerships} />

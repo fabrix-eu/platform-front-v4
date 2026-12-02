@@ -38,16 +38,26 @@ export interface PathStep {
   detail: { label: string; count: number }[];
 }
 
+/** A company struck off the register, or with a court notice in the last year. */
+export interface CompanyAlert {
+  kind: "ceased" | "insolvency";
+  date: string | null;
+  label: string;
+  organization: { id: string; name: string; slug: string | null };
+}
+
 /** GET /networks/:slug/insights (NetworkInsights on the API). */
 export interface NetworkInsights {
   summary: { organizations: number; on_platform: number; relations: number; isolated: number; located: number; with_size: number };
   data_gaps: { label: string; missing: number }[];
+  alerts: CompanyAlert[];
   composition: {
     kinds: Count[];
     sectors: Count[];
     sizes: Count[];
     certifications: Count[];
     materials: Count[];
+    circular_practices: Count[];
     custom_taxonomies: {
       key: string;
       name: string;

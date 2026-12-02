@@ -85,9 +85,39 @@ export interface ImportRecord {
   [key: string]: unknown;
 }
 
+/** What was read on the organisation's own website, and the words it was read in. */
+export interface Citation {
+  url: string;
+  words: string;
+}
+
+/** What public registers and its own website say of it. Facilitators only. */
+export interface CompanyData {
+  siren?: string;
+  company_name?: string;
+  status?: "active" | "ceased";
+  ceased_on?: string;
+  /** "rule": name, address and activity agree; "reviewed": settled by hand. */
+  matched_by?: "rule" | "reviewed";
+  registered_on?: string;
+  naf?: string;
+  open_sites?: number;
+  // Not sent once the organisation is claimed.
+  workforce_band?: string;
+  workforce_year?: string;
+  site_workforce_band?: string;
+  accounts?: { closed_on: string; turnover: number; net_result: number | null }[];
+  insolvency?: { date: string; judgment: string | null; url: string | null }[];
+  classified_sites?: { code: string; regime: string | null; state: string | null; seveso: string | null; town: string | null }[];
+  website?: { url: string; labels_cited: Record<string, Citation>; circular: Record<string, Citation> };
+  collected_on?: string;
+}
+
 /** Figures the editor keeps within the organisation's team — sent only while it is unclaimed. */
 export interface PrivateFigures {
   number_of_workers: number | null;
+  /** The register's range of employees ("20-49"), never a headcount. */
+  workforce_band: string | null;
   fte: number | null;
   turnover: number | null;
   turnover_band: string | null;
@@ -103,6 +133,7 @@ export interface PrivateFigures {
 /** GET /networks/:slug/organizations/:id — the organisation as a facilitator sees it. */
 export type RecordOrganization = OrganizationProfile & {
   import_record: ImportRecord;
+  company_data: CompanyData | null;
   private_figures: PrivateFigures | null;
 };
 

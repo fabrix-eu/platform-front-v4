@@ -49,7 +49,9 @@ function sizeFacts(org: RecordOrganization): Fact[] {
   const f = org.private_figures;
   const people = f?.number_of_workers
     ? `${f.number_of_workers} people${f.fte ? ` (${f.fte} FTE)` : ""}`
-    : org.size_band
+    : f?.workforce_band
+      ? `${f.workforce_band.replace("-", "–")} employees (company register)`
+      : org.size_band
       ? `${org.size_band} people`
       : undefined;
   const reach = f

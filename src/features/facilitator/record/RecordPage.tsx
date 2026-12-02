@@ -1,6 +1,7 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { networkOrganizationQueryOptions } from "./api";
 import { BusinessDataCard } from "./BusinessDataCard";
+import { CompanyRecordCard } from "./CompanyRecordCard";
 import { InteractionsCard } from "./InteractionsCard";
 import { NeedsCard } from "./NeedsCard";
 import { NotesCard } from "./NotesCard";
@@ -30,6 +31,7 @@ export function RecordPage({ networkSlug, recordId }: { networkSlug: string; rec
       <div className="mt-4 grid items-start gap-4 lg:grid-cols-2">
         <div className="space-y-4">
           <OrganisationCard org={record.organization} />
+          <CompanyRecordCard data={record.organization.company_data} />
           <NeedsCard networkSlug={networkSlug} record={record} />
           <BusinessDataCard networkSlug={networkSlug} record={record} />
           <SelfAssessmentCard organizationId={record.organization.id} />
