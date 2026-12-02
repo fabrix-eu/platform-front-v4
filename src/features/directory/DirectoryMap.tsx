@@ -65,7 +65,7 @@ export function DirectoryMap({
       emptyDescription="These organisations have no address yet, so they cannot be placed."
     >
       {selected && (
-        <div className="absolute right-3 bottom-3 left-3 z-10 rounded-fx-lg border border-fx-line bg-fx-paper p-4 shadow-lg shadow-fx-ink/10 sm:left-auto sm:w-80">
+        <div>
           <div className="flex items-start justify-between gap-3">
             <Badge tone={claimedById?.get(selected.id) === false ? "amber" : "violet"}>
               {claimedById?.get(selected.id) === false ? "Claimable" : "On FABRIX"}

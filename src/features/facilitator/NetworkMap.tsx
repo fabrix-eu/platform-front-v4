@@ -110,11 +110,12 @@ export function NetworkMap({ network, records }: { network: Network; records: Ne
       legend={<Legend centredOn={centre?.label ?? null} />}
       areaColor={token("--color-fx-sky", "#4f9fd8")}
       areaOpacity={0.14}
+      className="h-[calc(100dvh-6rem)] min-h-[480px] sm:min-h-[640px]"
       emptyTitle="Nothing to place on the map"
       emptyDescription="The organisations you follow have no address yet, so they cannot be shown here."
     >
       {selected && (
-        <div className="absolute right-3 bottom-3 left-3 z-10 rounded-fx-lg border border-fx-line bg-fx-paper p-4 shadow-lg shadow-fx-ink/10 sm:left-auto sm:w-80">
+        <div>
           <div className="flex items-start justify-between gap-3">
             <Badge tone={HEALTH_TONES[selected.economic_health] ?? "slate"}>
               {HEALTH_LABELS[selected.economic_health] ?? selected.economic_health}

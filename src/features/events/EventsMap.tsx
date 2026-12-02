@@ -44,7 +44,7 @@ export function EventsMap({ events, location }: { events: FabrixEvent[]; locatio
       emptyDescription="These events are online, or have no address yet."
     >
       {selected && (
-        <div className="absolute right-3 bottom-3 left-3 z-10 rounded-fx-lg border border-fx-line bg-fx-paper p-4 shadow-lg shadow-fx-ink/10 sm:left-auto sm:w-80">
+        <div>
           <div className="flex items-start justify-between gap-3">
             {new Date(selected.happens_at) < new Date() ? <Badge tone="slate">Past</Badge> : <Badge tone="violet">Upcoming</Badge>}
             <button

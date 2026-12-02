@@ -36,7 +36,7 @@ export function MapSelection({ listing, onClose }: { listing: Listing; onClose: 
   const org = listing.organization;
 
   return (
-    <div className="absolute right-3 bottom-3 left-3 z-10 rounded-fx-lg border border-fx-line bg-fx-paper p-4 shadow-lg shadow-fx-ink/10 sm:left-auto sm:w-80">
+    <div>
       <div className="flex items-start justify-between gap-3">
         <Badge tone={meta.tone}>{meta.label}</Badge>
         <button
