@@ -22,6 +22,7 @@ const ROWS: Record<string, Row> = {
   organization_claimed: { when: "A profile is claimed through an invitation to claim.", who: "The person who invited.", leads: "The organisation's profile.", always: true, dormant: true },
   event_created: { when: "An event is published.", who: "Organisations around it.", leads: "The event.", dormant: true },
   nearby_organization_created: { when: "An organisation is created within ten kilometres of yours.", who: "Every member of yours.", leads: "The new organisation's profile.", dormant: true },
+  network_data_update_finished: { when: "A data update of a network you run is ready to review, or failed.", who: "The admin who started it.", leads: "The network's Data updates tab." },
 };
 
 const CHANNELS = [

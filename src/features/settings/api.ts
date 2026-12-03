@@ -57,4 +57,5 @@ export const NOTIFICATION_TYPE_LABELS: Record<string, string> = {
   organization_claimed: "Organisation claimed",
   event_created: "New event",
   nearby_organization_created: "New organisation near you",
+  network_data_update_finished: "Network data update finished",
 };
