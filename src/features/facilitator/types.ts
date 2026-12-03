@@ -14,6 +14,8 @@ export interface Network {
   organization: { id: string; name: string; slug: string | null; image_url: string | null } | null;
   /** The API refuses to remove them, and refuses to remove the last member. */
   created_by?: { id: string; name: string } | null;
+  /** The Data updates tab is for the network's admins. */
+  can_manage_data?: boolean;
 }
 
 export interface NetworkOrganizationOrg {
