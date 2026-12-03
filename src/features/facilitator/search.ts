@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const NETWORK_TABS = ["overview", "organisations", "insights", "tasks", "team", "settings"] as const;
+export const NETWORK_TABS = ["overview", "organisations", "insights", "tasks", "team", "data", "settings"] as const;
 
 export type NetworkTab = (typeof NETWORK_TABS)[number];
 
@@ -10,6 +10,8 @@ export const TAB_LABELS: Record<NetworkTab, string> = {
   insights: "Insights",
   tasks: "Tasks",
   team: "Team",
+  // Not "Data": the sidebar already has that entry, the city registers.
+  data: "Data updates",
   settings: "Settings",
 };
 

@@ -2,6 +2,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { TabLink, TabList } from "@/components/ui/Tabs";
 import { networkQueryOptions } from "./api";
+import { DataTab } from "./data/DataTab";
 import { InsightsTab } from "./insights/InsightsTab";
 import { OrganisationsTab } from "./OrganisationsTab";
 import { OverviewTab } from "./OverviewTab";
@@ -30,7 +31,7 @@ export function NetworkDashboardPage({ networkSlug, search, onSearchChange }: Ne
       />
 
       <TabList label={network.name} className="mt-8">
-        {NETWORK_TABS.map((key) => (
+        {NETWORK_TABS.filter((key) => key !== "data" || network.can_manage_data).map((key) => (
           <TabLink
             key={key}
             to="/facilitator/$networkSlug"
@@ -50,6 +51,7 @@ export function NetworkDashboardPage({ networkSlug, search, onSearchChange }: Ne
       {tab === "insights" && <InsightsTab network={network} />}
       {tab === "tasks" && <TasksTab network={network} filter={search.tasks ?? "open"} onFilterChange={(next) => onSearchChange({ tasks: next })} />}
       {tab === "team" && <TeamTab network={network} />}
+      {tab === "data" && network.can_manage_data && <DataTab network={network} />}
       {tab === "settings" && <SettingsTab network={network} />}
     </>
   );

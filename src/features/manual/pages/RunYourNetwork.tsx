@@ -11,10 +11,11 @@ const TABS = [
   ["Organisations", "The organisations you follow: a table, cards, a map of their addresses over your territory, or a graph of the connections between them. Filters by stage of the value chain, supporting role, economic health, country and workforce."],
   ["Tasks", "Your team's to-do list for the network, with due dates. Overdue ones are in red; tick them done. Tasks about one organisation also show on its record."],
   ["Team", "Who has facilitator access, the people at the organisation the network is linked to who could be granted it, pending invitations, and the way to invite a co-facilitator by email."],
+  ["Data updates", "For the network's admins: read again the company registers, the organisations' websites and, for a network that follows some of its members, the UIT directory. It runs in the background; you see what changes, and nothing is written until you apply it."],
   ["Settings", "Name, description, the linked organisation, the territory's centre and radius. The address of the network cannot be changed once created."],
 ];
 
-/** A how-to for facilitators: the network dashboard and its five tabs. */
+/** A how-to for facilitators: the network dashboard and its tabs. */
 export function RunYourNetwork() {
   return (
     <div className="max-w-3xl">
@@ -71,7 +72,7 @@ export function RunYourNetwork() {
         </Step>
       </ol>
 
-      <Eyebrow className="mt-12 mb-3">The five tabs</Eyebrow>
+      <Eyebrow className="mt-12 mb-3">The tabs</Eyebrow>
       <FactList rows={TABS} />
 
       <Banner tone="info" className="mt-10">
