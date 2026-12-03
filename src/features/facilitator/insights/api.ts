@@ -1,5 +1,5 @@
 import { queryOptions } from "@tanstack/react-query";
-import { api } from "@/lib/api";
+import { api, ApiError } from "@/lib/api";
 import { networkKey } from "../api";
 
 export interface Count {
@@ -77,4 +77,6 @@ export const networkInsightsQueryOptions = (slug: string) =>
   queryOptions({
     queryKey: [...networkKey(slug), "insights"],
     queryFn: () => api.get<NetworkInsights>(`/networks/${slug}/insights`),
+    // A restart of the API (a deploy) lasts a few seconds. A refusal will not change: no retry.
+    retry: (failures, error) => failures < 3 && !(error instanceof ApiError && error.status >= 400 && error.status < 500),
   });
