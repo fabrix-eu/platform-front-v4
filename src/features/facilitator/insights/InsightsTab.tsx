@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Banner } from "@/components/ui/Banner";
+import { Button } from "@/components/ui/Button";
 import type { Network } from "../types";
 import { networkInsightsQueryOptions } from "./api";
 import { AlertsCard } from "./AlertsCard";
@@ -17,7 +18,22 @@ export function InsightsTab({ network }: { network: Network }) {
   const insights = useQuery(networkInsightsQueryOptions(network.slug));
 
   if (insights.isPending) return <p className="mt-8 text-fx-small text-fx-muted">Reading the network…</p>;
-  if (insights.isError) return <Banner tone="danger" className="mt-8">The insights could not be computed. Try again in a moment.</Banner>;
+  // A refresh that failed leaves what was read before on screen.
+  if (!insights.data) {
+    return (
+      <Banner
+        tone="danger"
+        className="mt-8"
+        action={
+          <Button size="sm" variant="secondary" disabled={insights.isFetching} onClick={() => insights.refetch()}>
+            {insights.isFetching ? "Trying…" : "Try again"}
+          </Button>
+        }
+      >
+        The insights could not be loaded.
+      </Banner>
+    );
+  }
 
   const data = insights.data;
   if (data.summary.organizations === 0) {
