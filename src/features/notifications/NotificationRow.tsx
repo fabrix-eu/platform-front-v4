@@ -51,6 +51,10 @@ export function NotificationRow({ notification, me, onRead }: NotificationRowPro
         <Link to="/events/$eventId" params={{ eventId: target.id }} preload="intent" onClick={open} className={className}>
           {body}
         </Link>
+      ) : target?.kind === "network-data" ? (
+        <Link to="/facilitator/$networkSlug" params={{ networkSlug: target.networkSlug }} search={{ tab: "data" }} onClick={open} className={className}>
+          {body}
+        </Link>
       ) : (
         // Legacy types (communities, challenges) still carry a message, but lead nowhere.
         <button type="button" onClick={open} disabled={!unread} className={cn(className, unread && "hover:bg-fx-panel")}>

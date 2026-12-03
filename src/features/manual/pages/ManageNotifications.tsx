@@ -17,6 +17,7 @@ const LEADS_TO: Record<string, string> = {
   organization_claimed: "The organisation's profile.",
   nearby_organization_created: "The new organisation's profile.",
   event_created: "The event.",
+  network_data_update_finished: "The network's Data updates tab.",
 };
 
 /** A how-to for the two sides of notifications: reading them, and deciding what reaches you. */

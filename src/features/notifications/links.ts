@@ -8,7 +8,8 @@ import type { AppNotification } from "./types";
 export type NotificationTarget =
   | { kind: "team"; orgSlug: string }
   | { kind: "organization"; id: string }
-  | { kind: "event"; id: string };
+  | { kind: "event"; id: string }
+  | { kind: "network-data"; networkSlug: string };
 
 const slugFor = (me: User, organizationId?: string): string | null =>
   me.organizations.find((membership) => membership.organization_id === organizationId)?.organization_slug ?? null;
@@ -41,6 +42,11 @@ export function notificationTarget(notification: AppNotification, me: User): Not
 
     case "event_created":
       return notifiableId ? { kind: "event", id: notifiableId } : null;
+
+    case "network_data_update_finished": {
+      const networkSlug = notification.metadata?.network_slug;
+      return networkSlug ? { kind: "network-data", networkSlug } : null;
+    }
 
     default:
       return null;

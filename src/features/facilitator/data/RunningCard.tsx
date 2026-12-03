@@ -26,7 +26,7 @@ export function RunningCard({ networkSlug, update }: { networkSlug: string; upda
         <p className="text-fx-small text-fx-ink2 tabular-nums">{update.progress ?? STATUS[update.status]}</p>
         <p className="text-fx-label text-fx-muted">
           Started {when(update.created_at)}
-          {update.requested_by && ` by ${update.requested_by.name}`}. You can leave this page.
+          {update.requested_by && ` by ${update.requested_by.name}`}. You can leave this page{update.status !== "applying" && ": whoever started it is notified when it is ready"}.
         </p>
       </div>
       {update.status !== "applying" && (
