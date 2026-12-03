@@ -139,8 +139,9 @@ export function OrganisationFilters({ search, onChange }: FiltersProps) {
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-fx-label text-fx-muted">
-          Workforce is what the organisation declares on its profile. The table’s “Employees” column is the
-          figure this network keeps in its own record.
+          Workforce is what the organisation declares on its profile, or the range the company register gives
+          (20–49 counts when you ask for 40 to 60). The table’s “Employees” column is the figure this network
+          keeps in its own record.
         </p>
         {hasOrgFilters(search) && (
           <Button
