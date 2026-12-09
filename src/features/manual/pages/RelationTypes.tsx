@@ -36,9 +36,6 @@ export function RelationTypes() {
           </li>
         ))}
       </ul>
-      <p className="mt-3 text-fx-label text-fx-muted">
-        Rendered from the same list the Connect dialog offers, so this page cannot fall behind it.
-      </p>
 
       <Eyebrow className="mt-12 mb-3">The rules</Eyebrow>
       <FactList rows={RULES} />

@@ -8,7 +8,7 @@ const SHOT = "/manual/claim-your-organisation/";
 
 const AFTER = [
   ["Approved", "You become the profile's owner and it is marked claimed. You get an email; any other pending claim on the same profile is cancelled. Everything the profile already had — address, connections, listings a partner declared toward it — is now yours to complete."],
-  ["Rejected", "You get an email with the reason. You can claim again with a better explanation, or write to the FABRIX team."],
+  ["Rejected", "You get an email with the reason. You can claim again with a better explanation, or tell the FABRIX team with the Feedback button in the corner of every page."],
   ["Meanwhile", "If you already belong to another organisation, your home page lists the claim as “being reviewed by the FABRIX team”. Otherwise there is nothing to watch: the answer comes by email."],
   ["Someone else claimed it first", "Only one owner is chosen. If the profile turns Managed before your claim is reviewed, ask its owners to add you: see Join an organisation."],
 ];

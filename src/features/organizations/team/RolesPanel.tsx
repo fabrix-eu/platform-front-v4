@@ -3,7 +3,7 @@ import { Card } from "@/components/ui/Card";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 
 const ROLES: { name: string; icon: LucideIcon; can: string[]; soon?: boolean }[] = [
-  { name: "Owner", icon: Crown, can: ["Everything a Manager can do", "Invite and remove team members", "Delete the organisation"] },
+  { name: "Owner", icon: Crown, can: ["Everything a Manager can do", "Invite and remove team members", "Change roles"] },
   { name: "Manager", icon: UserCog, can: ["Edit the profile and data", "Post and manage listings", "Run the Compass", "Manage connections"] },
   { name: "Team", icon: Eye, can: ["View the profile and data", "Search the Directory", "Read messages", "No editing"], soon: true },
 ];

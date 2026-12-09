@@ -71,7 +71,7 @@ export function NotificationTypes() {
         </table>
       </div>
       <p className="mt-3 text-fx-label text-fx-muted">
-        Labels come from the settings page itself. “Not sent for the moment” marks the kinds the platform
+        “Not sent for the moment” marks the kinds the platform
         lists but does not produce yet.
       </p>
 

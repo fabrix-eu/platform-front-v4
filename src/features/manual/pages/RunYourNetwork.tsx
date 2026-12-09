@@ -12,7 +12,7 @@ const TABS = [
   ["Tasks", "Your team's to-do list for the network, with due dates. Overdue ones are in red; tick them done. Tasks about one organisation also show on its record."],
   ["Team", "Who has facilitator access, the people at the organisation the network is linked to who could be granted it, pending invitations, and the way to invite a co-facilitator by email."],
   ["Data updates", "For the network's admins: read again the company registers, the organisations' websites and, for a network that follows some of its members, the UIT directory. It runs in the background; you see what changes, and nothing is written until you apply it."],
-  ["Settings", "Name, description, the linked organisation, the territory's centre and radius. The address of the network cannot be changed once created."],
+  ["Settings", "Name, description, the linked organisation, the territory's centre and radius. The network's web address (its name in the page's URL) cannot be changed once created; its location can."],
 ];
 
 /** A how-to for facilitators: the network dashboard and its tabs. */
@@ -44,7 +44,7 @@ export function RunYourNetwork() {
 
         <Step n={2} title="Work the list of organisations">
           <p>
-            <strong>Organisations</strong> is the CRM. The table carries the columns you keep on each
+            <strong>Organisations</strong> is the CRM (customer relationship management): your file of the organisations you follow. The table carries the columns you keep on each
             organisation — economic and environmental health, employees, specialisation, the number of needs
             identified — and a click opens its record. The map draws them over your territory, the graph
             draws the connections declared between them.

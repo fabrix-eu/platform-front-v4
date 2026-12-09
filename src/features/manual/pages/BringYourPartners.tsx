@@ -39,8 +39,9 @@ export function BringYourPartners() {
       <ol className="mt-8 flex flex-col gap-4">
         <Step n={1} title="Start from Connections">
           <p>
-            In the sidebar, under your organisation's name, choose <strong>Connections</strong>. Your home
-            page also opens it, from the card called <em>The loop</em>.
+            In the sidebar, under your organisation's name, choose <strong>Connections</strong>. The{" "}
+            <strong>Add a partner</strong> button on your home page's card <em>The loop</em> is a shortcut to
+            step 4, for a partner who is not on FABRIX yet.
           </p>
           <Figure src={`${SHOT}01-the-loop.png`} alt="The loop card on the home page, with its Add a partner button" />
           <Figure src={`${SHOT}02-connections.png`} alt="The Connections page, empty, with the Add a connection button" caption="Connections, before the first one." />
