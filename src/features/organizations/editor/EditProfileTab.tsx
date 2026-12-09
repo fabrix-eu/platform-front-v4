@@ -6,6 +6,7 @@ import type { OrganizationProfile } from "../types";
 import { editorSections, type SectionGroup } from "./completion";
 import { CompletionCard } from "./CompletionCard";
 import { SectionCard } from "./SectionCard";
+import { AssessmentSection } from "./sections/AssessmentSection";
 import { CertificationsForm } from "./sections/CertificationsForm";
 import { IdentityForm } from "./sections/IdentityForm";
 import { OffersNeedsForm } from "./sections/OffersNeedsForm";
@@ -14,7 +15,7 @@ import { SizeReachForm } from "./sections/SizeReachForm";
 import { WhatYouDoForm } from "./sections/WhatYouDoForm";
 import type { EditorSectionKey } from "./search";
 
-// The sections built so far; the others show a "comes next" placeholder.
+// Each section's form. F · Assessment leads to the Impact Compass, which has its own pages.
 const FORMS: Partial<Record<EditorSectionKey, (props: { org: OrganizationProfile }) => ReactNode>> = {
   identity: IdentityForm,
   "what-you-do": WhatYouDoForm,
@@ -22,6 +23,7 @@ const FORMS: Partial<Record<EditorSectionKey, (props: { org: OrganizationProfile
   "offers-needs": OffersNeedsForm,
   certifications: CertificationsForm,
   photos: PhotosMediaForm,
+  assessment: AssessmentSection,
 };
 
 function renderForm(key: EditorSectionKey, org: OrganizationProfile) {

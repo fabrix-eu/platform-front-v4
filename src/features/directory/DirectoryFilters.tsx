@@ -19,7 +19,7 @@ export function DirectorySearchBox({ value }: { value?: string }) {
   return (
     <SearchInput
       defaultValue={value}
-      placeholder="Search organisations"
+      placeholder="Search organisations, materials, skills…"
       aria-label="Search organisations"
       onChange={(e) => {
         const term = e.currentTarget.value.trim();

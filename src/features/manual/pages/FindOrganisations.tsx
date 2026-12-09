@@ -7,7 +7,7 @@ import { FactList, proseLink as link, Step } from "../parts";
 const SHOT = "/manual/find-organisations/";
 
 const FILTERS = [
-  ["Search", "Words in the name or description."],
+  ["Search", "A word, or its first letters, in the name, the tagline, the description, the specialties, the materials or the classifications: deadstock finds whoever works with it. A match on the name comes first."],
   ["In the value chain", "The stages they work in, from raw materials to collection & recovery — several at once."],
   ["Supporting the chain", "How they support it: logistics, machinery, design, consulting, research, finance, digital…"],
   ["On the marketplace", "What they offer or look for right now: the organisations with a live listing of that activity."],
