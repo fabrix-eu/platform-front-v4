@@ -53,10 +53,6 @@ export function DataSources() {
       <Eyebrow className="mt-12 mb-3">Rules</Eyebrow>
       <FactList rows={RULES} />
 
-      <p className="mt-3 text-fx-label text-fx-muted">
-        The texts about each register are the ones the page's “About the data” dialog shows, rendered from
-        the same definitions.
-      </p>
 
       <Banner tone="info" className="mt-10">
         Who has the Data entry, and why, is in{" "}

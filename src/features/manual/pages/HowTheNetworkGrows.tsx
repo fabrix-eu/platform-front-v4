@@ -28,7 +28,7 @@ export function HowTheNetworkGrows() {
   return (
     <div className="max-w-3xl">
       <p className="text-fx-lead text-fx-ink2">
-        FABRIX has no sales team and no advertising. It grows the way a supply chain does: one organisation
+        FABRIX grows the way a supply chain does: one organisation
         brings the ones it already works with, and each of those brings its own. Everything in the platform
         is shaped to make that one movement easy.
       </p>
@@ -49,8 +49,8 @@ export function HowTheNetworkGrows() {
 
       <Eyebrow className="mt-12 mb-3">What it is not</Eyebrow>
       <p className="text-fx-body text-fx-ink2">
-        FABRIX is not a social network. There are no feeds to keep up with, no likes, no groups to animate:
-        an earlier version had communities and challenges, and its members did not want them. What remains
+        FABRIX is not a social network. There are no feeds to keep up with, no likes, no groups to animate.
+        What there is
         is the map, the marketplace, the events and the messages — the parts that end in a lorry, a
         contract or a meeting.
       </p>

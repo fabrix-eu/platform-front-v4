@@ -57,7 +57,7 @@ export function AddAnEvent() {
       </p>
 
       <Banner tone="info" className="mt-10">
-        Events have no photo yet, and no organiser other than the person who posted them. To see how people
+        You cannot add a photo to an event yet, and an event has no organiser other than the person who posted it. To see how people
         answer, read{" "}
         <Link to="/manual/$page" params={{ page: "attend-an-event" }} className={link}>
           Attend an event

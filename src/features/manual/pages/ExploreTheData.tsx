@@ -37,7 +37,8 @@ export function ExploreTheData() {
       <Banner tone="info" label="Who has it" className="mt-6">
         <strong>Data</strong> appears in the sidebar, under Resources, for facilitators, the FABRIX team
         and accounts without an organisation. Members of an organisation do not see it. The public{" "}
-        <strong>Data</strong> page, in the top bar next to the manual, presents the datasets to everyone and
+        <strong>Data</strong> page — in the platform's top bar when you are signed out, after User Manual and
+        Use cases — presents the datasets to everyone and
         takes requests for extracts; the map behind it is this page.
       </Banner>
 
@@ -46,7 +47,9 @@ export function ExploreTheData() {
           <p>
             Two tabs: <strong>{rotterdam.label}</strong>, from the {rotterdam.source} register, at{" "}
             {ROTTERDAM_YEARS.length} points in time; <strong>{athens.label}</strong>, from {athens.source},
-            a single current snapshot. The badges under the tabs repeat the place, the source and, for
+            a single current snapshot. LISA is the Dutch national register of business locations and jobs
+            (Landelijk Informatiesysteem van Arbeidsplaatsen); GEMI is the Greek General Commercial Registry
+            (Γενικό Εμπορικό Μητρώο). The badges under the tabs repeat the place, the source and, for
             Rotterdam, the year. The map stays empty until you tick an activity.
           </p>
           <Figure src={`${SHOT}01-data.png`} alt="The Data page on Rotterdam: the city tabs, the year, the activities to tick, and the empty map asking for an activity" />
@@ -54,7 +57,7 @@ export function ExploreTheData() {
 
         <Step n={2} title="Tick the activities">
           <p>
-            The list on the left is the industry's classification — the NACE categories the FABRIX team
+            The list on the left is the industry's classification — the NACE categories (the European Union's statistical classification of economic activities) the FABRIX team
             keeps for the textile chain — each with its colour. Tick one or several; the count and the map
             follow. <strong>Clear activities</strong> empties the selection.
           </p>

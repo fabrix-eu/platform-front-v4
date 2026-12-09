@@ -8,7 +8,7 @@ const SHOT = "/manual/send-feedback/";
 
 const KINDS = [
   ["Something is broken", "A page that fails, a button that does nothing, a number that is wrong. Say what you did, what happened, and what you expected instead."],
-  ["I have an idea", "Something the platform could do, or do better. The North Star is that members bring their partners: ideas that make that easier get read first."],
+  ["I have an idea", "Something the platform could do, or do better. Ideas that make it easier for members to bring their partners get read first."],
   ["I have a question", "Something the manual did not answer. The team has your email to answer."],
 ];
 
@@ -52,7 +52,7 @@ export function SendFeedback() {
         <Step n={3} title="Done">
           <p>
             A short confirmation, and the panel closes. There is nothing to track on the platform: the
-            team reads feedback in its admin and comes back to you by email when there is something to say.
+            FABRIX team reads every message and comes back to you by email when there is something to say.
           </p>
           <Figure src={`${SHOT}03-toast.png`} alt="The confirmation: Thanks — your feedback reached the team." />
         </Step>

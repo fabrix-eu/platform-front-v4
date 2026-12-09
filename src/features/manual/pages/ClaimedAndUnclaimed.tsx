@@ -46,7 +46,7 @@ export function ClaimedAndUnclaimed() {
       <p className="text-fx-body text-fx-ink2">
         In the Directory and at sign-up, an unclaimed profile is <em>Claimable</em> and a claimed one is{" "}
         <em>On FABRIX</em> or <em>Managed</em>. On the profile itself the badge reads <em>Unclaimed</em>. On
-        your Connections page a partner still unclaimed is <em>Not claimed yet</em>. Four words, one state:
+        your Connections page a partner still unclaimed is <em>Not claimed yet</em>. Three words, one state:
         each chosen for what the reader can do about it from where they stand.
       </p>
 
