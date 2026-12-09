@@ -9,6 +9,7 @@ import { Card } from "@/components/ui/Card";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { compassFormQueryOptions, createAnswer, latestAnswerQueryOptions, updateAnswer, COMPASS_KEY } from "./api";
+import { OptOutChoices } from "./OptOutChoices";
 import { QuestionField } from "./QuestionField";
 import { ResultPanel } from "./ResultPanel";
 import { isVisible, type Responses } from "./visibility";
@@ -125,6 +126,11 @@ export function CompassFormPage() {
                   {question.description && <p className="mt-1 text-fx-small text-fx-ink2">{question.description}</p>}
                   <div className="mt-4">
                     <QuestionField
+                      question={question}
+                      value={responses[question.key]}
+                      onChange={(value) => setResponses((prev) => ({ ...prev, [question.key]: value }))}
+                    />
+                    <OptOutChoices
                       question={question}
                       value={responses[question.key]}
                       onChange={(value) => setResponses((prev) => ({ ...prev, [question.key]: value }))}

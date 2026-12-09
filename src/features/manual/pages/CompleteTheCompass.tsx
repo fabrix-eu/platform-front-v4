@@ -19,6 +19,7 @@ const QUESTIONS = [
   ["A scale", "1 to 5, one click."],
   ["A grid", "Several statements against one scale, one choice per line."],
   ["Free text", "A short answer, or an email address."],
+  ["Not applicable, Don't know", "Under every choice and every grid. Not applicable leaves the question out of your score: you are not marked down for something that does not concern you. Don't know counts as a gap, worth no points."],
   ["Follow-ups", "Some questions only appear once another has been answered a certain way: the count of questions can grow as you go."],
 ];
 
