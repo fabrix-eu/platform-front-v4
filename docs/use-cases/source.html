@@ -1,0 +1,1113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FABRIX use cases</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F4F0; --surface:#FFFFFF; --ink:#1B1E24; --ink-2:#3E444C; --ink-3:#4A5058; --line:#D6DAD3;
+  --accent:#4A32B8; --accent-ink:#FFFFFF; --accent-soft:#ECE8FB; --accent-soft-ink:#3A2A8C;
+  --orange-soft:#FCE9D9; --orange-ink:#8A3F0A; --grey-soft:#E3E7E0;
+  --dark-card:#1B1E24; --dark-card-ink:#F2F4F0; --dark-card-label:#B9BEC6;
+  --focus:#4A32B8;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#15171B; --surface:#1F2228; --ink:#ECEEF1; --ink-2:#C3C8CF; --ink-3:#AEB4BC; --line:#343841;
+    --accent:#8E7BFF; --accent-ink:#15171B; --accent-soft:#2C2650; --accent-soft-ink:#D2C9FF;
+    --orange-soft:#3D2A1C; --orange-ink:#F6B98A; --grey-soft:#2B2F36;
+    --dark-card:#2A2E36; --dark-card-ink:#ECEEF1; --dark-card-label:#AEB4BC;
+    --focus:#B3A6FF;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#15171B; --surface:#1F2228; --ink:#ECEEF1; --ink-2:#C3C8CF; --ink-3:#AEB4BC; --line:#343841;
+  --accent:#8E7BFF; --accent-ink:#15171B; --accent-soft:#2C2650; --accent-soft-ink:#D2C9FF;
+  --orange-soft:#3D2A1C; --orange-ink:#F6B98A; --grey-soft:#2B2F36;
+  --dark-card:#2A2E36; --dark-card-ink:#ECEEF1; --dark-card-label:#AEB4BC;
+  --focus:#B3A6FF;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.display{font-family:"Space Grotesk",Inter,system-ui,sans-serif}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+h1:focus{outline:none}
+
+/* App layout */
+.app{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:100%}
+.side{position:sticky;top:env(safe-area-inset-top,0px);align-self:start;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow-y:auto;background:var(--surface);border-right:1px solid var(--line);padding:32px 20px 24px;display:flex;flex-direction:column;gap:24px;z-index:5}
+.side-head{padding:0 8px}
+.side-brand{margin:0;font-weight:700;font-size:20px;letter-spacing:.04em;color:var(--accent)}
+.side-title{margin:0;font-size:15px;font-weight:600;color:var(--ink-3)}
+.groups{display:flex;flex-direction:column;gap:22px}
+.group-label{margin:0 0 10px;padding:0 8px;font-size:13px;font-weight:600;color:var(--ink-3)}
+.cases{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.case-link{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:12px;border-radius:16px;text-decoration:none;color:var(--ink);border:1px solid transparent;min-height:44px}
+.case-link:hover{background:var(--bg)}
+.case-link[aria-current="page"]{background:var(--accent-soft);border-color:var(--accent)}
+.case-code{width:40px;height:40px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;background:var(--grey-soft);color:var(--ink)}
+.case-link[aria-current="page"] .case-code{background:var(--accent);color:var(--accent-ink)}
+.case-title{display:block;font-weight:600;font-size:15px;line-height:1.3}
+.case-sub{display:block;margin-top:3px;font-size:13px;color:var(--ink-3)}
+.case-link[aria-current="page"] .case-title{color:var(--accent-soft-ink)}
+.side-foot{margin-top:auto;padding:16px 8px 0;border-top:1px solid var(--line);font-size:13px;color:var(--ink-3)}
+.side-foot p{margin:0 0 6px}
+
+/* Main */
+.wrap{max-width:1120px;margin:0 auto;padding:clamp(24px,4vw,56px) clamp(16px,3.5vw,44px) 40px;display:flex;flex-direction:column;gap:clamp(32px,4.5vw,52px)}
+
+/* Header */
+.hero{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(20px,3vw,36px)}
+.brand{font-weight:700;font-size:18px;letter-spacing:.04em;color:var(--accent);margin:0 0 16px}
+.brand .role{font-weight:500;color:var(--ink-3);letter-spacing:0}
+h1{margin:0;font-weight:700;font-size:clamp(34px,4.6vw,56px);line-height:1.04;letter-spacing:-.02em}
+.lede{margin:18px 0 0;font-size:clamp(17px,1.5vw,19px);color:var(--ink-2);max-width:62ch}
+.persona{margin:28px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px 24px}
+.persona dt{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--ink-3);text-transform:uppercase}
+.persona dd{margin:4px 0 0;font-weight:600;font-size:17px}
+.persona dd span{display:block;font-weight:400;font-size:14px;color:var(--ink-3)}
+.frame{display:flex;flex-direction:column;gap:16px}
+.frame article{flex:1;border-radius:24px;padding:28px 30px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.frame .challenge{background:var(--dark-card);color:var(--dark-card-ink)}
+.frame .challenge .label{color:var(--dark-card-label)}
+.frame .solution{background:var(--accent);color:var(--accent-ink)}
+.frame .label{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.frame p{margin:0;font-size:clamp(17px,1.4vw,19px)}
+
+/* Steps */
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+h2{margin:0;font-weight:700;font-size:clamp(26px,3vw,36px);letter-spacing:-.01em}
+.section-head p{margin:6px 0 0;color:var(--ink-3)}
+.toggle-all{font:inherit;font-weight:600;font-size:15px;color:var(--accent-soft-ink);background:var(--accent-soft);border:0;border-radius:999px;padding:12px 20px;min-height:44px;cursor:pointer}
+.toggle-all:hover{filter:brightness(.97)}
+.steps{display:flex;flex-direction:column;gap:12px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:22px;transition:border-color .2s}
+.step[open]{border-color:var(--accent)}
+.step summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:18px;padding:18px 24px;min-height:72px}
+.step summary::-webkit-details-marker{display:none}
+.num{font-weight:700;font-size:34px;color:var(--accent);min-width:28px;text-align:center}
+.ico{width:28px;height:28px;color:var(--ink)}
+.step h3{margin:0;font-size:20px;font-weight:600}
+.chip{font-size:13px;font-weight:500;color:var(--accent-soft-ink);background:var(--accent-soft);border-radius:8px;padding:5px 10px;white-space:nowrap}
+.chev{width:22px;height:22px;color:var(--ink-3);transition:transform .25s ease}
+details[open] > summary .chev{transform:rotate(180deg)}
+.step-body{padding:0 24px 24px calc(24px + 28px + 18px);display:grid;grid-template-columns:1.1fr 1fr;gap:28px}
+.step-body .summary-text{margin:0 0 4px;font-size:17px;color:var(--ink-2);grid-column:1 / -1}
+.step-body h4{margin:0 0 10px;font-size:14px;font-weight:600;letter-spacing:.04em;color:var(--ink-3);text-transform:uppercase}
+.step-body ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:16px}
+.step-body ol li::marker{color:var(--accent);font-weight:600}
+.note{background:var(--orange-soft);color:var(--orange-ink);border-radius:16px;padding:16px 18px;font-size:15px;align-self:start}
+.note strong{display:block;margin-bottom:4px}
+.ui{font-weight:600}
+
+/* Chain */
+.loop{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,36px)}
+.loop .hint{margin:6px 0 24px;color:var(--ink-3)}
+.nodes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.node{position:relative}
+.node:not(:last-child)::after{content:"";position:absolute;top:46px;right:-24px;width:20px;height:2px;background:var(--ink-3)}
+.node summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:6px;border-radius:16px}
+.node summary::-webkit-details-marker{display:none}
+.dot{width:84px;height:84px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:24px;transition:transform .2s}
+.dot svg{width:38px;height:38px}
+.node[open] .dot{transform:scale(1.06)}
+.d1{background:var(--accent-soft);color:var(--accent-soft-ink)}
+.d2{background:var(--orange-soft);color:var(--orange-ink)}
+.d3{background:var(--accent);color:var(--accent-ink)}
+.d4{background:var(--grey-soft);color:var(--ink)}
+.node .nm{font-weight:600;font-size:17px;display:flex;align-items:center;gap:6px}
+.node .nm .chev{width:18px;height:18px;flex:none}
+.node .rl{font-size:14px;color:var(--ink-3)}
+.node .more{margin-top:10px;font-size:15px;color:var(--ink-2);background:var(--bg);border-radius:14px;padding:14px 16px}
+
+/* What you gain (inside the chain panel) */
+.gains{margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
+.gains h3{margin:0 0 16px;font-size:14px;font-weight:600;letter-spacing:.04em;color:var(--ink-3);text-transform:uppercase}
+.gain-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.gain{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
+.gain .badge{width:48px;height:48px;border-radius:999px;display:flex;align-items:center;justify-content:center}
+.gain .badge svg{width:24px;height:24px}
+.gain strong{display:block;font-size:16px;font-weight:600}
+.gain p{margin:2px 0 0;font-size:15px;color:var(--ink-2)}
+
+/* Benefits */
+.benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.benefit{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+.benefit .badge{width:76px;height:76px;border-radius:999px;display:flex;align-items:center;justify-content:center}
+.benefit .badge svg{width:38px;height:38px}
+.benefit h3{margin:0;font-size:19px;font-weight:600}
+.benefit p{margin:0;color:var(--ink-2);font-size:16px}
+
+/* Honest limit */
+.limit{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start;background:var(--grey-soft);border-radius:24px;padding:24px 28px}
+.limit svg{width:32px;height:32px;color:var(--ink-2);margin-top:2px}
+.limit h2{font-size:22px}
+.limit p{margin:6px 0 0;font-size:17px;color:var(--ink-2);max-width:75ch}
+
+/* Pager */
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pager a{display:inline-flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 20px;min-height:44px;max-width:48%}
+.pager a:hover{border-color:var(--accent)}
+.pager .dir{font-size:13px;color:var(--ink-3)}
+.pager .t{font-weight:600}
+.pager .next{margin-left:auto;text-align:right}
+
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--ink-3)}
+footer strong{color:var(--ink)}
+
+@media (max-width: 1180px){
+  .hero{grid-template-columns:1fr}
+  .step-body{padding:0 20px 22px;grid-template-columns:1fr}
+  .nodes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .node::after{display:none}
+}
+@media (max-width: 900px){
+  .app{grid-template-columns:1fr}
+  .side{height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 16px 12px;gap:10px;overflow:visible}
+  .side-head{display:flex;align-items:baseline;gap:10px;padding:0 4px}
+  .side-title{margin:0;font-size:14px}
+  .side-foot{display:none}
+  .groups{flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:4px;scroll-snap-type:x mandatory}
+  .group{display:contents}
+  .group-label{display:none}
+  .cases{display:contents}
+  .cases li{flex:0 0 auto;scroll-snap-align:start}
+  .case-link{width:240px;padding:10px}
+  .case-code{width:34px;height:34px;font-size:14px}
+  .case-sub{display:none}
+  .step summary{grid-template-columns:auto 1fr auto;gap:12px;padding:16px 20px}
+  .step summary .chip{grid-column:2 / 3;grid-row:2;justify-self:start;white-space:normal}
+  .step summary .chev{grid-column:3;grid-row:1}
+}
+@media (max-width: 600px){
+  .persona{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .benefits{grid-template-columns:1fr}
+  .gain-list{grid-template-columns:1fr}
+  .nodes{grid-template-columns:1fr}
+  .limit{grid-template-columns:1fr;gap:10px}
+  .pager a{max-width:100%;width:100%}
+  .pager .next{text-align:left}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <nav class="side" aria-label="Use cases">
+    <div class="side-head">
+      <p class="side-title">Use cases by role</p>
+    </div>
+    <div class="groups" id="groups"></div>
+  </nav>
+
+  <main class="wrap" id="main" aria-live="polite"></main>
+
+</div>
+<script>
+(function(){
+  var u = function(s){ return '<span class="ui">' + s + '</span>'; };
+
+  var ICON = {
+    user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+    search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+    post:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 8v8M8 12h8"/>',
+    pin:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    message:'<path d="M4 5h16v11H9l-5 4z"/>',
+    link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+    edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+    badge:'<circle cx="12" cy="9" r="5"/><path d="M9 13.5L7.5 21l4.5-2.5 4.5 2.5L15 13.5"/>',
+    image:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/>',
+    eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+    compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+    bars:'<path d="M5 20V12M10 20V6M15 20v-9M20 20V9"/><path d="M3 20h18"/>',
+    refresh:'<path d="M20 11a8 8 0 0 0-14.3-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.5L20 16"/><path d="M20 20v-4h-4"/>',
+    gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
+    people:'<circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.5 19c.8-3.2 3-5 5.5-5s4.7 1.8 5.5 5"/><path d="M14 14.3c.8-.5 1.6-.8 2.5-.8 2.2 0 4 1.6 4.8 4.5"/>',
+    lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    leaf:'<path d="M12 21s-6-5.4-6-10a6 6 0 0 1 12 0c0 4.6-6 10-6 10z"/><path d="M9.5 10.5c1-1.2 2-1.2 2.5 0s1.5 1.2 2.5 0"/>',
+    info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+    calendar:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+    swap:'<path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/>',
+    map:'<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>',
+    plus:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+    database:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',
+    org:'<path d="M4 21V5l8-2v18"/><path d="M12 9h8v12"/><path d="M3 21h18"/><path d="M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2"/>',
+    shop:'<path d="M4 9l1.5-5h13L20 9"/><path d="M4 9h16v1.5a3 3 0 0 1-5.3 1.9 3 3 0 0 1-5.4 0A3 3 0 0 1 4 10.5z"/><path d="M5.5 13.5V20h13v-6.5"/>',
+    book:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>',
+    check:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 10"/>',
+    target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>'
+  };
+  function svg(name, cls, sw){
+    return '<svg class="' + (cls||'') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (sw||1.6) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[name] + '</svg>';
+  }
+  var CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+
+  var ROLES = [
+    {key:'org', label:'Organisation', brand:'for organisations'},
+    {key:'fac', label:'Facilitator', brand:'for facilitators'},
+    {key:'view', label:'Viewer', brand:'for viewers'}
+  ];
+
+  var CASES = [];
+
+  /* ---------- Organisation ---------- */
+  CASES.push(
+    {
+      id:'o1', role:'org', code:'O1', short:'Improve your chances of getting found',
+      lede:'Claim or create your profile, describe what you do in the terms others search for, show proof of how you work and share one link with buyers and partners.',
+      persona:[
+        ['Role','Organisation','Owner or Manager'],
+        ['Goal','To be found','By buyers and partners'],
+        ['Main screens','Directory, Profile','Connections, Public view']
+      ],
+      challenge:'A buyer or partner looks for organisations like yours and finds nothing, or only a half-finished profile. What you do and how you work is spread across your website, emails and PDFs.',
+      solution:'A complete FABRIX profile puts it all in one place. It appears in the Directory filters others use, and you decide which relationships are public.',
+      steps:[
+        {icon:'user', t:'Claim or create your profile', chip:'Directory → Claim this profile',
+         s:'A partner may already have added your organisation. If so, claim that profile; if not, create one.',
+         how:['Sign in and open '+u('Directory')+'.','Search your name in '+u('Search organisations')+', with '+u('Where')+' set to '+u('Everywhere')+'.','If you find it marked Claimable, click '+u('Claim this profile')+'.','If it isn’t there, use the organisation selector → '+u('Add an organisation')+'.'],
+         note:'The FABRIX team approves each claim, so it can take a little while. Search before creating, to avoid a duplicate profile.'},
+        {icon:'edit', t:'Describe what you do', chip:'Profile → A · Identity, B · What you do',
+         s:'Write a clear description and choose the value-chain stage, supporting roles and materials that others filter by.',
+         how:['Open '+u('Profile → Edit profile')+'.','In '+u('A · Identity')+', write the one-line and long description and add your address.','In '+u('B · What you do')+', choose your value-chain stages and add your materials.','Save each section until the ring shows '+u('5/5')+'.'],
+         note:u('Search organisations')+' only looks at names. People who don’t know you find you through '+u('In the value chain')+' and '+u('Where')+'. Avoid asterisks and links in descriptions: for now they show as plain text.'},
+        {icon:'badge', t:'Add certifications and photos', chip:'Profile → E · Certifications, Photos &amp; media',
+         s:'Show the certifications you hold and what your workplace looks like.',
+         how:['In '+u('E · Certifications')+', tick the ones you hold or type another.','In '+u('Photos &amp; media')+', upload your logo, a banner and photos of your work.','Save both sections.'],
+         note:'FABRIX doesn’t check certifications; each organisation declares its own. Keep your certificates to hand in case someone asks.'},
+        {icon:'link', t:'Choose which relationships to show', chip:'Connections → Add a connection',
+         s:'Add the Connections you are happy to make public, such as research partners or networks you belong to.',
+         how:['Click '+u('Add a connection')+'.','Type at least two letters of the name and pick it from the list.','Choose the type of relationship, for example '+u('R&amp;D')+' or '+u('Membership')+'.'],
+         note:'Every Connection appears on your public profile. If a partner adds one from its side it shows as “them → you”, and the × on each row removes it. '+u('C · Size &amp; reach')+' always stays private.'},
+        {icon:'eye', t:'Check and share your profile', chip:'Profile → Public view',
+         s:'See your profile as others do, then share the link.',
+         how:['Open the '+u('Public view')+' tab.','Check each block.','Copy the address (/organizations/[name]) and send it.'],
+         note:'Logos and banners can come out cropped. Check them before sharing.'}
+      ],
+      chainTitle:'How others find you',
+      nodes:[
+        ['org','d3','Your organisation','Completes its profile','Fills in what it does, where and with which materials.'],
+        ['search','d1','Directory','Shows you in filters','Lists you under your value-chain stage and area.'],
+        ['shop','d2','Buyer or partner','Searches and finds you','Filters by stage and area and opens your profile.'],
+        ['message','d4','First contact','Writes to you','Sends a Message, or contacts you with the details on your profile.']
+      ],
+      benefits:[
+        ['eye','d1','Found in the right filters','You appear when others filter by stage and area.'],
+        ['badge','d2','One link to share','Everything about your work in one place.'],
+        ['lock','d4','Control over what’s public','You choose the relationships shown; your figures stay private.']
+      ]
+    },
+    {
+      id:'o2', role:'org', code:'O2', short:'Find what you need nearby',
+      lede:'Search the Marketplace and the Directory for a material, capacity, service or partner, post a Need if nothing fits and follow up in Messages.',
+      persona:[
+        ['Role','Organisation','Owner or Manager'],
+        ['Goal','A material, capacity or partner','That your usual contacts can’t provide'],
+        ['Main screens','Marketplace, Directory','Messages']
+      ],
+      challenge:'You need something your usual contacts can’t provide. You don’t know who nearby has it, and cold emails often go unanswered.',
+      solution:'FABRIX brings together what organisations offer, who they are and a way to message them, so you can search, ask and follow up in one place.',
+      steps:[
+        {icon:'search', t:'Search what’s on offer', chip:'Marketplace → Offered',
+         s:'Look at what other organisations offer, filtered by type and area.',
+         how:['Open '+u('Marketplace')+' and set '+u('Offered or wanted')+' to '+u('Offered')+'.','Under '+u('Activity')+', tick what you are looking for.','Type a keyword in '+u('Search listings')+'.','Switch to '+u('Map')+' to see who is closest.'],
+         note:'Lists only show what is within 100 km by default. If you see nothing, widen the radius or choose '+u('Everywhere')+'.'},
+        {icon:'pin', t:'Look for organisations, not just listings', chip:'Directory → In the value chain',
+         s:'Many organisations don’t post listings. Look for those whose profile matches what you need.',
+         how:['Open '+u('Directory')+'.','Tick the value-chain stages or supporting roles that could help.','Set '+u('Status')+' to '+u('On FABRIX')+'.','Open the profiles and read '+u('About')+' and '+u('Listings')+'.'],
+         note:'Claimable profiles have no team behind them yet. You can connect with them, but nobody will answer a message.'},
+        {icon:'post', t:'Post a Need if nothing fits', chip:'Marketplace → Add a listing → I need this',
+         s:'Describe what you need so others can find you.',
+         how:['Check your VAT or registration number is in '+u('Profile → A · Identity → Identifiers')+'.','Click '+u('Add a listing')+' and choose '+u('I need this')+'.','Pick the type in '+u('What is it?')+' and a '+u('Category')+'.','Add a title, description, quantity and '+u('Available until')+', then click '+u('Publish listing')+'.'],
+         note:'Tick '+u('This is a one-off')+' if you need it only once. The Need also appears on your profile.'},
+        {icon:'message', t:'Get in touch', chip:'Contact / Message',
+         s:'Write to the organisation from its listing or profile.',
+         how:['On a listing, click '+u('Contact [organisation]')+'; on a profile, click '+u('Message')+'.','Say what you need, how much and by when.','Click '+u('Send message')+'.'],
+         note:'The pre-filled text talks about “your product”. Rewrite it so your request is clear.'},
+        {icon:'link', t:'Follow up and close the loop', chip:'Messages → Connections',
+         s:'Continue the conversation in Messages, then record the relationship and remove the Need when it is covered.',
+         how:['Open '+u('Messages')+' and reply in the conversation.','When you agree, add a '+u('Supplier / Customer')+' Connection if you want it on your profile.','Remove the Need with '+u('Delete listing')+'.'],
+         note:'FABRIX doesn’t alert you to new messages yet. Check Messages regularly while your Need is open.'}
+      ],
+      chainTitle:'From need to new partner',
+      nodes:[
+        ['org','d3','Your organisation','Has a need','Needs a material, capacity, service or partner.'],
+        ['post','d1','Marketplace','Shows offers and Needs','Lets you search offers and post your own Need.'],
+        ['people','d2','Other organisation','Has what you need','Finds your Need or receives your message.'],
+        ['link','d4','New partner','Works with you','The relationship can be shown as a Connection.']
+      ],
+      benefits:[
+        ['leaf','d1','Closer sources','Find materials and partners nearby.'],
+        ['post','d2','A Need that keeps working','Others can still find your request later.'],
+        ['people','d4','New partners','Contacts you can call on again.']
+      ]
+    },
+    {
+      id:'o3', role:'org', code:'O3', short:'Keep your machines running',
+      lede:'When you expect idle capacity or surplus stock, check open Needs first, decide what to offer and for how long, publish it and keep it up to date.',
+      persona:[
+        ['Role','Organisation','Owner or Manager'],
+        ['Goal','Use idle capacity and surplus stock','In quiet periods'],
+        ['Main screens','Marketplace','Messages']
+      ],
+      challenge:'Some weeks your machines stand still, or you have stock left over. Only your regular clients know, so the capacity goes unused.',
+      solution:'On FABRIX you can answer what others already need, and publish what you have left so anyone looking for it can find you.',
+      steps:[
+        {icon:'search', t:'Check open Needs first', chip:'Marketplace → Wanted',
+         s:'Someone may already be looking for what you have. Answering is quicker than waiting.',
+         how:['Open '+u('Marketplace')+' and set '+u('Offered or wanted')+' to '+u('Wanted')+'.','Under '+u('Activity')+', tick '+u('Capacities')+', '+u('Services')+' or '+u('Equipment, goods &amp; materials')+'.','Open a matching Need and click '+u('Contact [organisation]')+'.'],
+         note:'Widen '+u('Location')+' if nothing appears nearby; there are still few Needs.'},
+        {icon:'gear', t:'Decide what to offer and for how long', chip:'Add a listing → What is it?',
+         s:'Capacity you can offer again and again is an ongoing listing. Stock that goes once it is sold is a one-off.',
+         how:['Note which machines or services are free, and when.','Note the stock you want to sell, and how much.','Check your VAT number is in '+u('A · Identity → Identifiers')+'.'],
+         note:'Buyers can filter by '+u('Timing')+' (One-off or Ongoing), so choose carefully.'},
+        {icon:'post', t:'Publish your offer', chip:'Marketplace → Add a listing',
+         s:'Create one listing for each thing you offer, with photos and an end date.',
+         how:['Click '+u('Add a listing')+' and choose '+u('I’m offering this')+'.','For capacity, pick '+u('Capacities')+'; for stock, '+u('Equipment, goods &amp; materials')+'.','Tick '+u('This is a one-off')+' only if it goes once.','Add '+u('Available until')+' and photos, then click '+u('Publish listing')+'.'],
+         note:'Avoid asterisks and links in descriptions: for now they show as plain text.'},
+        {icon:'message', t:'Answer the people who write', chip:'Messages',
+         s:'Reply to enquiries and agree the details, such as a trial run or a visit.',
+         how:['Open '+u('Messages')+' and pick the conversation.','Reply in the box marked '+u('Replying as [your organisation]')+'.'],
+         note:'There’s no alert for new messages yet. Agree who in your team checks the shared inbox.'},
+        {icon:'edit', t:'Adjust it as plans change', chip:'Listing → Edit listing',
+         s:'Change the dates when your plans change, and remove the listing when it is no longer available.',
+         how:['Open your listing from '+u('Marketplace')+' or '+u('Profile → D · Offers &amp; needs')+'.','Click '+u('Edit listing')+' to change dates or text.','Click '+u('Delete listing')+' to remove it.'],
+         note:'You don’t have to add clients as Connections. Many organisations prefer not to show who they work for.'}
+      ],
+      chainTitle:'Spare capacity goes back into use',
+      nodes:[
+        ['org','d3','Your organisation','Has spare capacity','Expects idle machines or surplus stock.'],
+        ['post','d1','Marketplace','Shows your offer','Lists it for anyone filtering by that type.'],
+        ['people','d2','Another organisation','Needs it','Finds your offer and writes to you.'],
+        ['gear','d4','Put to use','Nothing stands still','Capacity and stock are used instead of wasted.']
+      ],
+      benefits:[
+        ['gear','d1','Busy machines','Income in weeks that used to be quiet.'],
+        ['people','d2','New clients','Reach organisations beyond your usual contacts.'],
+        ['leaf','d4','Less dead stock','Surplus goes to someone who will use it.']
+      ]
+    },
+    {
+      id:'o4', role:'org', code:'O4', short:'Turn leftovers into someone else’s input',
+      lede:'Find organisations that can use your offcuts or by-products, offer them on the Marketplace and record the relationship as Industrial symbiosis.',
+      persona:[
+        ['Role','Organisation','Owner or Manager'],
+        ['Goal','A use for your leftovers','Instead of paying to dispose of them'],
+        ['Main screens','Directory, Marketplace','Connections']
+      ],
+      challenge:'Your production leaves offcuts or by-products that end up as waste. Someone could use them, but you don’t know who.',
+      solution:'FABRIX helps you find recoverers and other users of the material, offer it where they look, and show the exchange on both profiles.',
+      steps:[
+        {icon:'search', t:'Find who could use it', chip:'Directory → In the value chain',
+         s:'Look for recoverers and for organisations already asking for this kind of material.',
+         how:['In '+u('Directory')+', tick '+u('07 Collection &amp; recovery')+' and set '+u('Status')+' to '+u('On FABRIX')+'.','In '+u('Marketplace')+', set '+u('Wanted')+' and search for your material.','Open the profiles that fit.'],
+         note:'The best user is not always a recycler. Another maker may use the material as it is.'},
+        {icon:'post', t:'Offer your leftovers', chip:'Marketplace → Add a listing → I’m offering this',
+         s:'Describe the material, how much you have regularly and how it can be collected.',
+         how:['Click '+u('Add a listing')+' and choose '+u('I’m offering this')+'.','Pick '+u('Equipment, goods &amp; materials')+' and a '+u('Category')+'.','Leave '+u('This is a one-off')+' unticked if you produce it regularly.','Add photos and click '+u('Publish listing')+'.'],
+         note:'Say whether the material needs to be collected. Transport companies may answer under '+u('Logistics &amp; storage')+'.'},
+        {icon:'message', t:'Agree the terms', chip:'Messages',
+         s:'Agree quantities, sorting and collection with whoever is interested.',
+         how:['Open '+u('Messages')+' and pick the conversation.','Suggest a visit so they can see the material.'],
+         note:'There’s no alert for new messages yet. Check Messages while your listing is live.'},
+        {icon:'link', t:'Record the symbiosis', chip:'Connections → Add a connection',
+         s:'Add the relationship so both profiles show that one organisation’s leftovers are the other’s input.',
+         how:['Go to '+u('Connections → Add a connection')+'.','Pick the organisation.','Choose '+u('Industrial symbiosis')+'.','If it isn’t on FABRIX, use '+u('Add it and invite them to claim it')+'.'],
+         note:'The other organisation can remove the Connection if it prefers not to show it.'},
+        {icon:'edit', t:'Keep the listing up to date', chip:'Listing → Edit listing',
+         s:'Update quantities when a partner takes most of the material, or remove the listing.',
+         how:['Open your listing.','Click '+u('Edit listing')+' to change quantity or text.','Click '+u('Delete listing')+' if nothing is left.'],
+         note:'An out-of-date listing brings messages you can’t answer.'}
+      ],
+      chainTitle:'Leftovers become an input',
+      nodes:[
+        ['org','d3','Your organisation','Produces leftovers','Offcuts or by-products from its own production.'],
+        ['refresh','d1','Recoverer','Collects and sorts','Prepares the material for a new use.'],
+        ['gear','d2','Another maker','Uses it as input','Turns the material into a new product.'],
+        ['link','d4','Industrial symbiosis','Shown on both profiles','The exchange is visible to the network.']
+      ],
+      benefits:[
+        ['leaf','d1','Less waste','Fewer leftovers to pay to dispose of.'],
+        ['refresh','d2','A regular outlet','A partner that takes the material regularly.'],
+        ['link','d4','A visible symbiosis','Both profiles show the exchange.']
+      ]
+    },
+    {
+      id:'o5', role:'org', code:'O5', short:'Know where you stand and plan your next step',
+      lede:'Complete the Compass, pick your weakest area, find support in the Directory or the Marketplace, read up in the Learning Hub and review your answers later.',
+      persona:[
+        ['Role','Organisation','Owner or Manager'],
+        ['Goal','A clear starting point','To improve on circularity'],
+        ['Main screens','Compass, Directory','Learning Hub']
+      ],
+      challenge:'You know you should improve on circularity, but not where to start, who can help or how to tell whether you are improving.',
+      solution:'The Compass gives you a private score by area. FABRIX then helps you find support nearby and material to learn from.',
+      steps:[
+        {icon:'compass', t:'Complete the Compass', chip:'Compass',
+         s:'Answer the eight questionnaires. Your answers save as you go.',
+         how:['Open '+u('Compass')+'.','Click '+u('Start')+' on a questionnaire.','Choose one option per question.','Read '+u('Your result')+' at the end and use '+u('Continue')+' for the rest.'],
+         note:'Only your team sees your answers. Your public profile only shows whether the Compass is complete.'},
+        {icon:'bars', t:'Pick your weakest area', chip:'Compass',
+         s:'Compare your scores and choose the area to work on first.',
+         how:['Compare the score on each card with the average at the top.','Write down your scores and the date.'],
+         note:'The score is a guide for you, not a benchmark. There are no written recommendations or comparisons yet.'},
+        {icon:'search', t:'Find support', chip:'Directory → Supporting the chain',
+         s:'Look for technology centres, consultancies or services that can help with that area.',
+         how:['In '+u('Directory')+', tick '+u('Research &amp; education')+' or '+u('Technical &amp; consulting')+'.','Set '+u('Status')+' to '+u('On FABRIX')+'.','Also check '+u('Marketplace → Offered → Services')+'.','Open a profile and click '+u('Message')+'.'],
+         note:'If you start working together, you can add the relationship in '+u('Connections')+' as '+u('R&amp;D')+'.'},
+        {icon:'info', t:'Read up in the Learning Hub', chip:'Platform → Learning Hub',
+         s:'Find guides and case studies on the area you want to improve.',
+         how:['Open the '+u('Platform')+' menu next to the FABRIX logo.','Choose '+u('Learning Hub')+'.','Browse the guides and case studies.'],
+         note:'The Learning Hub is a separate site (learn.fabrixproject.eu).'},
+        {icon:'refresh', t:'Review your answers later', chip:'Compass → Review',
+         s:'After some months, answer the questionnaire again to see whether anything has changed.',
+         how:['Open the questionnaire with '+u('Review')+'.','Change the answers that are no longer true.','Compare the result with the score you wrote down.'],
+         note:'In Review, answers save instantly with no confirmation. Write down your previous score first.'}
+      ],
+      chainTitle:'From score to improvement',
+      nodes:[
+        ['org','d3','Your organisation','Takes the Compass','Gets a private score by area.'],
+        ['people','d1','Support organisation','Helps you improve','A technology centre or consultancy found in the Directory.'],
+        ['book','d2','Learning Hub','Gives you material','Guides and case studies to learn from.'],
+        ['refresh','d4','Review','Shows progress','Answering again shows whether you improved.']
+      ],
+      benefits:[
+        ['compass','d1','Know where you stand','A private score, area by area.'],
+        ['message','d2','A first step','Know who to ask for help.'],
+        ['refresh','d4','Measure change','See whether you are improving.']
+      ]
+    },
+    {
+      id:'o6', role:'org', code:'O6', short:'Stay in the loop',
+      lede:'Find and answer events, publish your own and set up notifications so you don’t miss activity near you.',
+      persona:[
+        ['Role','Organisation','Owner or Manager'],
+        ['Goal','Hear about things in time','And be part of the local network'],
+        ['Main screens','Events, Settings','Notifications']
+      ],
+      challenge:'You hear about workshops, markets or calls too late, or not at all. Without time to look around, it is easy to feel cut off.',
+      solution:'FABRIX gathers events on one calendar and map, lets you publish your own and can email you when something new appears nearby.',
+      steps:[
+        {icon:'bell', t:'Set up your notifications', chip:'Settings → Notifications',
+         s:'Turn on email for new events and new organisations near you.',
+         how:['Click your name at the bottom of the sidebar and choose '+u('Settings')+'.','Open the '+u('Notifications')+' tab.','Switch on '+u('Email')+' for '+u('New event')+' and '+u('New organisation near you')+'.'],
+         note:'Email is off by default. There is no notice for new messages yet, so check '+u('Messages')+' yourself.'},
+        {icon:'calendar', t:'Find events', chip:'Events → Upcoming',
+         s:'See what is coming up near you, and who usually organises events.',
+         how:['Open '+u('Events')+'.','Set '+u('When')+' to '+u('Upcoming')+'.','Switch to '+u('Map')+' or '+u('List')+'.','Check '+u('Past')+' to see who organises regularly.'],
+         note:'If nothing appears, widen the radius or choose '+u('Everywhere')+'. Online events are listed too.'},
+        {icon:'people', t:'Answer an event', chip:'Event → Are you coming?',
+         s:'Tell the organiser whether you will attend.',
+         how:['Open the event.','In '+u('Are you coming?')+', click '+u('Going')+', '+u('Maybe')+' or '+u('Can’t go')+'.','See who else is going.'],
+         note:'You answer as your organisation, so your whole team sees it.'},
+        {icon:'post', t:'Publish your own event', chip:'Events → Add an event',
+         s:'An open day, a workshop or a talk: publish it so others can find it.',
+         how:['Click '+u('Add an event')+'.','Fill in '+u('What is it?')+', '+u('When?')+' and '+u('What happens there?')+'.','Add the address, or switch on '+u('This one happens online')+' and paste the link.','Click '+u('Publish event')+'.'],
+         note:'Online links are public. Publish each date of a recurring event separately.'},
+        {icon:'message', t:'Follow up with who you met', chip:'Directory → Message',
+         s:'After an event, write to the organisations you want to stay in touch with.',
+         how:['Find the organisation in '+u('Directory')+'.','Click '+u('Message')+' and send a short note.'],
+         note:'You can’t start a conversation from the '+u('Messages')+' page; start it from a profile or a listing.'}
+      ],
+      chainTitle:'How you stay connected',
+      nodes:[
+        ['bell','d1','Notifications','Tell you what’s new','Email when something appears nearby.'],
+        ['calendar','d2','Events','Bring people together','A calendar and map of what is happening.'],
+        ['org','d3','Your organisation','Takes part','Answers events and publishes its own.'],
+        ['message','d4','Messages','Keep the contact','Follow up with the people you met.']
+      ],
+      benefits:[
+        ['bell','d1','Hear in time','Get an email when something new appears.'],
+        ['people','d2','Part of the network','Meet other organisations face to face.'],
+        ['eye','d4','Be seen','Your events appear on the map.']
+      ]
+    },
+    {
+      id:'o7', role:'org', code:'O7', short:'Keep your profile working when people change',
+      lede:'Invite colleagues, use roles and the shared inbox, request to join an existing team and switch between organisations.',
+      persona:[
+        ['Role','Organisation','Owner'],
+        ['Goal','A profile that doesn’t depend on one person','When people join or leave'],
+        ['Main screens','Profile → Team','Messages, organisation selector']
+      ],
+      challenge:'Often one person sets up the profile and answers every message. If that person leaves, nobody else can log in or reply.',
+      solution:'On FABRIX the profile belongs to the organisation, not to one person. A team shares the profile and the inbox, and one person can act for several organisations.',
+      steps:[
+        {icon:'people', t:'Check who is on your team', chip:'Profile → Team',
+         s:'See who has access and with which role.',
+         how:['Open '+u('Profile')+' and the '+u('Team')+' tab.','Check the members, their roles and what each role can do.'],
+         note:'Owners invite, accept and remove members and change roles. Managers can do everything else, including publishing and messaging.'},
+        {icon:'plus', t:'Invite colleagues', chip:'Team → Invite colleague',
+         s:'Add colleagues so the profile doesn’t depend on one person.',
+         how:['In '+u('Team')+', click '+u('Invite colleague')+'.','Type their email and send.','Once they join, change their role with the '+u('…')+' menu if needed.'],
+         note:'Invitations always give the Manager role. An Owner can change it afterwards.'},
+        {icon:'user', t:'Request to join an existing team', chip:'Directory → Request to join',
+         s:'If your organisation is already on FABRIX, ask to join its team instead of creating a new profile.',
+         how:['Find your organisation in '+u('Directory')+'.','Click '+u('Request to join')+'.','An Owner accepts the request.'],
+         note:'Owners get a '+u('Join request received')+' notice.'},
+        {icon:'badge', t:'Hand over before someone leaves', chip:'Team → … → Role',
+         s:'Make sure another person is Owner before the current one leaves.',
+         how:['In '+u('Team')+', open the '+u('…')+' menu next to a colleague and make them '+u('Owner')+'.','Then the person leaving can leave the team.'],
+         note:'There is always at least one Owner: the last one can’t leave or be removed, so hand over first.'},
+        {icon:'swap', t:'Share the inbox and switch organisations', chip:'Messages · Organisation selector',
+         s:'Your team answers from one inbox, and you can act for more than one organisation.',
+         how:['In '+u('Messages')+', reply as your organisation; your name appears as the signature.','To act for another organisation, pick it in the selector under the logo.','To add one, choose '+u('Add an organisation')+'.'],
+         note:'Everything you publish or send goes out as the organisation shown in the selector. Check it before posting.'}
+      ],
+      chainTitle:'Who keeps the profile alive',
+      nodes:[
+        ['badge','d3','Owner','Manages the team','Invites, accepts and removes members and changes roles.'],
+        ['edit','d1','Manager','Keeps it up to date','Edits the profile and listings.'],
+        ['message','d2','Shared inbox','Answers together','The whole team sees and replies to messages.'],
+        ['org','d4','Your organisation','Stays reachable','Whoever joins or leaves.']
+      ],
+      benefits:[
+        ['people','d1','No single point of failure','The profile survives people leaving.'],
+        ['message','d2','One shared inbox','Everyone sees the same conversations.'],
+        ['swap','d4','Several organisations, one login','Switch between them easily.']
+      ]
+    }
+  );
+
+  /* ---------- Facilitator ---------- */
+  CASES.push(
+    {
+      id:'f1', role:'fac', code:'F1', short:'Map your network: what is in and what is out',
+      lede:'Set the boundary of your community, see who is already on FABRIX, add the organisations that are missing and link them to your network.',
+      persona:[
+        ['Role','Facilitator','Facilitator account'],
+        ['Goal','One shared map of your community','Instead of spreadsheets and chat groups'],
+        ['Main screens','Directory, Connections','Your facilitator network']
+      ],
+      challenge:'Your community lives in spreadsheets and chat groups that only you update. Members can’t see each other, and you can’t see which parts of the chain are thin.',
+      solution:'FABRIX lets you put your community on a shared map. Organisations not yet on the platform can be added and linked to your network.',
+      steps:[
+        {icon:'map', t:'Set the boundary of your community', chip:'Your facilitator network',
+         s:'Decide who belongs: which area, which stages of the value chain, which kind of involvement.',
+         how:['Agree the criteria with your organisation or funder.','Open the page of your facilitator network and add its description and area.'],
+         note:'The boundary decides what your own figures count. It doesn’t hide anyone from the Directory.'},
+        {icon:'search', t:'See who is already on FABRIX', chip:'Directory → Where · Status',
+         s:'Compare your list with the Directory and note who is On FABRIX, Claimable or missing.',
+         how:['In '+u('Directory')+', set '+u('Where')+' to cover your area.','Tick the value-chain stages your community covers.','Compare '+u('On FABRIX')+' with '+u('Claimable')+'.','Search the names you can’t see in '+u('Search organisations')+'.'],
+         note:'Try different spellings before deciding someone is missing. Duplicate profiles are hard to merge.'},
+        {icon:'plus', t:'Add the organisations that are missing', chip:'Connections → Add it and invite them to claim it',
+         s:'Add the organisations not yet on FABRIX, with business information only.',
+         how:['Open '+u('Connections → Add a connection')+'.','Type the name; if it isn’t listed, click '+u('Add it and invite them to claim it')+'.','Fill in the name, address and what it does.'],
+         note:'Never add personal phone numbers or emails. If an organisation asks not to be listed, don’t add it.'},
+        {icon:'link', t:'Link them to your network', chip:'Connections → Membership',
+         s:'Record each member’s link to your network so their profile shows it.',
+         how:['Choose '+u('Membership')+' as the type of relationship.','Add the organisation to your facilitator network so it appears under '+u('In the networks of')+'.'],
+         note:'Members can see the Connection on their own profile and remove it with the ×.'},
+        {icon:'pin', t:'Read the map', chip:'Directory → Map',
+         s:'Look for clusters, empty areas and stages with very few organisations.',
+         how:['Switch '+u('Directory')+' to '+u('Map')+'.','Filter one value-chain stage at a time.','Note what is in, what is out and who still needs to claim.'],
+         note:'Markers close together can overlap. Zoom in or use '+u('List')+'.'}
+      ],
+      chainTitle:'How the map gets built',
+      nodes:[
+        ['user','d3','Facilitator','Seeds the map','Adds organisations and sets the boundary.'],
+        ['org','d1','Claimed member','Manages its profile','Can answer messages and publish.'],
+        ['pin','d2','Claimable member','Waits to claim','Appears on the map but can’t receive messages yet.'],
+        ['map','d4','Shared map','Visible to all','Members can see each other and the network.']
+      ],
+      benefits:[
+        ['pin','d1','One shared map','Members can see each other, not just you.'],
+        ['eye','d2','A clear boundary','Know what is in, what is out and why.'],
+        ['bars','d4','Gaps in view','Thin stages show up at a glance.']
+      ]
+    },
+    {
+      id:'f2', role:'fac', code:'F2', short:'Get organisations to claim their place',
+      lede:'Organisations can appear on the map and be connected without being active, but they need to claim their profile to receive messages. Approach them and support the claim, for example at an event.',
+      persona:[
+        ['Role','Facilitator','Facilitator account'],
+        ['Goal','Members who can answer','Not just dots on a map'],
+        ['Main screens','Directory, Events','Messages']
+      ],
+      challenge:'You have added organisations to the map, but nobody manages their profiles. Messages sent to them reach no one.',
+      solution:'FABRIX shows which profiles are still Claimable. A personal approach and a short session help owners claim them.',
+      steps:[
+        {icon:'search', t:'Choose who to approach first', chip:'Directory → Status → Claimable',
+         s:'List the profiles still unclaimed and start with those others are most likely to contact.',
+         how:['In '+u('Directory')+', set '+u('Where')+' to your area and '+u('Status')+' to '+u('Claimable')+'.','Check which ones match open Needs on the '+u('Marketplace')+'.'],
+         note:'A Claimable profile still appears on the map and can be connected. Claiming adds the team that can reply.'},
+        {icon:'user', t:'Talk to the owner in person', chip:'In person',
+         s:'Explain who added the profile, why, and what is public and private.',
+         how:['Say you added it while mapping the local network.','Show what is public: that the organisation exists and what it does.','Explain what stays private: its figures and, if it wishes, who it works with.','Offer to help claim it, or to remove it.'],
+         note:'Some small or informal businesses have good reasons not to be listed. Respect a no.'},
+        {icon:'calendar', t:'Organise a claim session', chip:'Events → Add an event',
+         s:'A short session where owners can claim their profile with your help.',
+         how:['Click '+u('Add an event')+'.','Fill in '+u('What is it?')+', '+u('When?')+' and '+u('What happens there?')+'.','Ask people to bring a phone or laptop and their VAT number.','Click '+u('Publish event')+'.'],
+         note:'People without an account can read the event; they answer '+u('Are you coming?')+' once signed in.'},
+        {icon:'badge', t:'Guide them through the claim', chip:'Directory → Claim this profile',
+         s:'Each owner creates an account, claims the profile and fills in the essentials.',
+         how:['The owner signs up with email and password.','Finds the organisation in '+u('Directory')+' and clicks '+u('Claim this profile')+'.','Once approved, completes '+u('Profile → Edit profile')+' to '+u('5/5')+'.'],
+         note:'The FABRIX team approves each claim, so the profile may switch to On FABRIX later. Tell owners to expect it.'},
+        {icon:'message', t:'Follow up', chip:'Directory → Status → On FABRIX',
+         s:'Check who has claimed and welcome them.',
+         how:['Filter '+u('Directory')+' by '+u('On FABRIX')+'.','Open each new profile and click '+u('Message')+'.','Contact those still pending.'],
+         note:'Turn on '+u('Organisation claimed')+' in '+u('Settings → Notifications')+' to hear when a claim goes through.'}
+      ],
+      chainTitle:'From a dot on the map to a member who answers',
+      nodes:[
+        ['user','d3','Facilitator','Adds and explains','Adds the organisation and explains it in person.'],
+        ['org','d1','Owner','Claims the profile','Takes it over and checks what is public.'],
+        ['check','d4','FABRIX team','Approves the claim','Confirms the owner can manage the profile.'],
+        ['message','d2','Others','Get a reply','Messages now reach a real team.']
+      ],
+      benefits:[
+        ['message','d1','Members who can answer','Messages reach a real team.'],
+        ['lock','d2','Trust through clarity','Owners know what is public before they claim.'],
+        ['people','d4','A face to the network','A person, not the platform, makes the approach.']
+      ]
+    },
+    {
+      id:'f3', role:'fac', code:'F3', short:'Build trust as a facilitator',
+      lede:'Complete your own profile, meet people at events in person or online, write to them one by one and show Membership on members’ profiles.',
+      persona:[
+        ['Role','Facilitator','Facilitator account'],
+        ['Goal','To be known and trusted','By organisations wary of new platforms'],
+        ['Main screens','Profile, Events','Messages, Connections']
+      ],
+      challenge:'Many organisations have seen platforms come and go. A message from someone they don’t know, asking them to join, is easy to ignore.',
+      solution:'FABRIX gives you a public profile, events to meet people, one-to-one messages and Membership links that both sides can see.',
+      steps:[
+        {icon:'user', t:'Complete your own profile', chip:'Profile → Edit profile',
+         s:'Say clearly who you are, what you do as facilitator and who funds the work.',
+         how:['In '+u('A · Identity')+', write your description and contact details.','In '+u('B · What you do')+', tick your supporting roles.','In '+u('Photos &amp; media')+', add a logo and a photo of your team.','Check '+u('Public view')+'.'],
+         note:'Say who funds your work. Being open about it answers the first question people ask.'},
+        {icon:'calendar', t:'Meet people at events', chip:'Events → Add an event',
+         s:'Hold a meeting in person, and an online session for those who can’t come.',
+         how:['Click '+u('Add an event')+' and fill in the details.','For a meeting in person, add the address.','For an online session, switch on '+u('This one happens online')+' and paste the link.','Click '+u('Publish event')+'.'],
+         note:'Online links are public. Check '+u('Are you coming?')+' to see who plans to attend.'},
+        {icon:'message', t:'Write to members one by one', chip:'Directory → Message',
+         s:'Send each member a short personal message.',
+         how:['Open the member’s profile in '+u('Directory')+'.','Click '+u('Message')+', write a few lines and send.','Follow replies in '+u('Messages')+'.'],
+         note:'There is no message to all members at once, and a personal note builds more trust. Claimable members can’t receive messages.'},
+        {icon:'link', t:'Show Membership on both sides', chip:'Connections → Membership',
+         s:'Record each member’s link to your network, and ask them to confirm it from their side.',
+         how:['Go to '+u('Connections → Add a connection')+', pick the member and choose '+u('Membership')+'.','Ask the member to add it from their profile too.'],
+         note:'A link added by both sides shows “you → them” and “them → you”.'},
+        {icon:'refresh', t:'Keep in regular contact', chip:'Events · Messages',
+         s:'Hold events regularly and answer messages quickly.',
+         how:['Publish the next event soon after the last one.','Check '+u('Messages')+' regularly.'],
+         note:'There’s no alert for new messages yet. A slow reply can undo a good first meeting.'}
+      ],
+      chainTitle:'How trust builds up',
+      nodes:[
+        ['user','d3','Your profile','Shows who you are','Who you are, what you do and who funds you.'],
+        ['calendar','d1','Events','Meet face to face','People put a face to your name.'],
+        ['message','d2','Messages','One to one','Each member hears from you directly.'],
+        ['link','d4','Membership','Confirmed by both','Both profiles show the link.']
+      ],
+      benefits:[
+        ['user','d1','A known face','Members know who you are.'],
+        ['people','d2','Contact in person','Events take the first step off the screen.'],
+        ['link','d4','Two-way membership','Both profiles show the link.']
+      ]
+    },
+    {
+      id:'f4', role:'fac', code:'F4', short:'Make the right introduction',
+      lede:'Spot open Needs and Offers that fit, introduce the organisations by Message and bring them together at an event.',
+      persona:[
+        ['Role','Facilitator','Facilitator account'],
+        ['Goal','Good matches','Between members who don’t know each other'],
+        ['Main screens','Marketplace, Messages','Events']
+      ],
+      challenge:'One member needs something that another member offers, but they don’t know each other.',
+      solution:'FABRIX shows open Needs and Offers in one place. You know the members, so you can make the introduction yourself.',
+      steps:[
+        {icon:'search', t:'Look at open Needs and Offers', chip:'Marketplace → Wanted · Offered',
+         s:'Read what members in your area ask for and offer.',
+         how:['Open '+u('Marketplace')+' and keep '+u('Location')+' near.','Set '+u('Wanted')+' and read the Needs.','Switch to '+u('Offered')+' and look for matches.','Use '+u('List')+' to scan quickly.'],
+         note:'Many members never post. Check the Directory too.'},
+        {icon:'eye', t:'Check both sides can answer', chip:'Directory → Profile',
+         s:'Make sure both organisations are On FABRIX and the match makes sense.',
+         how:['Open both profiles.','Read '+u('About')+', '+u('Listings')+' and '+u('Connections')+'.','Check that both are On FABRIX.'],
+         note:'Claimable organisations can’t receive messages. Help them claim first (see F2).'},
+        {icon:'message', t:'Introduce them by Message', chip:'Profile → Message',
+         s:'Write to each side, explain why they should talk and include the other’s profile link.',
+         how:['On the first profile, click '+u('Message')+' and explain the match.','Paste the other organisation’s profile address.','Do the same on the other side.'],
+         note:'There are no group conversations, so each side gets its own message. Only share what is on the public profile.'},
+        {icon:'calendar', t:'Bring them together at an event', chip:'Events',
+         s:'Invite both to an event where they can meet.',
+         how:['Publish an event with '+u('Add an event')+', or use one already planned.','Send both the link.','Check '+u('Are you coming?')+'.'],
+         note:'Meeting in person first makes online follow-up much more likely.'},
+        {icon:'link', t:'Let them take it from there', chip:'Connections',
+         s:'Step back once they talk directly, and suggest recording the relationship if both want it public.',
+         how:['Ask each side how it went.','Suggest a Connection if both agree.'],
+         note:'Showing who works with whom is each organisation’s choice.'}
+      ],
+      chainTitle:'One introduction, two partners',
+      nodes:[
+        ['post','d1','Organisation A','Has a Need','Posts what it is looking for.'],
+        ['user','d3','Facilitator','Makes the match','Knows both and introduces them.'],
+        ['org','d2','Organisation B','Has the offer','Has the capacity, material or service.'],
+        ['link','d4','New relationship','Starts working together','Can be shown as a Connection.']
+      ],
+      benefits:[
+        ['link','d1','A match that fits','Based on knowing the members.'],
+        ['people','d2','Met in person','An event turns a message into a relationship.'],
+        ['refresh','d4','A livelier network','Members see the network bring them work.']
+      ]
+    },
+    {
+      id:'f5', role:'fac', code:'F5', short:'Show the value of your work',
+      lede:'Use what the platform already records when reporting to a funder or authority: organisations mapped and claimed, Connections, events and attendees, listings in your area and the Data page.',
+      persona:[
+        ['Role','Facilitator','Facilitator account'],
+        ['Goal','Evidence for your reports','Without rebuilding it by hand'],
+        ['Main screens','Directory, Events, Marketplace','Data page']
+      ],
+      challenge:'Your funder asks what your network has achieved. You rebuild the answer by hand from spreadsheets, attendance sheets and emails.',
+      solution:'Much of what you need is already on FABRIX. Read the figures on one date and say where each one comes from.',
+      steps:[
+        {icon:'bars', t:'Count organisations mapped and claimed', chip:'Directory → Status',
+         s:'Note how many organisations in your area are on the map, and how many manage their own profile.',
+         how:['In '+u('Directory')+', set '+u('Where')+' to cover your area.','Read the counts for '+u('On FABRIX')+' and '+u('Claimable')+'.','Write the date next to each figure.'],
+         note:'Compare with your previous report, not with “the whole area”: there is no reliable total to measure against.'},
+        {icon:'link', t:'Count Connections', chip:'Connections',
+         s:'Count Membership links and the Connections members have added.',
+         how:['Open '+u('Connections')+' and count rows by type.','Check members’ public '+u('Connections')+'.'],
+         note:'Only report Connections that are public, and never name who works with whom without consent.'},
+        {icon:'calendar', t:'List events and attendees', chip:'Events → Past',
+         s:'List your events and how many organisations answered Going.',
+         how:['Open '+u('Events')+' and set '+u('When')+' to '+u('Past')+'.','Open each event and count the attendee list.'],
+         note:'This counts answers on FABRIX, not people at the door. Say which one you report.'},
+        {icon:'post', t:'Note Marketplace activity', chip:'Marketplace → Location',
+         s:'Count open Offers and Needs in your area.',
+         how:['In '+u('Marketplace')+', keep '+u('Location')+' near.','Note the totals for '+u('Offered')+' and '+u('Wanted')+'.','Note which activities appear most.'],
+         note:'Count listings, not deals. FABRIX doesn’t record whether a listing led to a sale.'},
+        {icon:'database', t:'Add the Data page map', chip:'Data page',
+         s:'Show your network next to the business register, and label where each figure comes from.',
+         how:['Open the '+u('Data')+' page from the user manual or at /data.','Show the FABRIX network over the register.','Take a screenshot for your report.','Note the source and date under each figure.'],
+         note:'Call it activity, not impact, and avoid claiming cause and effect. Reports are more credible for it.'}
+      ],
+      chainTitle:'From platform records to a report',
+      nodes:[
+        ['people','d1','Members','Act on FABRIX','Claim, connect, publish and attend events.'],
+        ['database','d4','Platform','Records it','Keeps figures you can read on any date.'],
+        ['user','d3','Facilitator','Reads and labels','Gathers the figures and says what they show.'],
+        ['eye','d2','Funder or authority','Reads the report','Sees activity it can trust.']
+      ],
+      benefits:[
+        ['refresh','d1','Less rework','Figures come from the platform, not a spreadsheet.'],
+        ['map','d2','A map in your report','Your network next to the register.'],
+        ['badge','d4','Honest evidence','Every figure has a source and a date.']
+      ]
+    },
+    {
+      id:'f6', role:'fac', code:'F6', short:'Spot gaps and weak links',
+      lede:'Find thin or missing parts of your local chain by filtering the Directory by value-chain stage, reading open Needs and using the Data page map.',
+      persona:[
+        ['Role','Facilitator','Facilitator account'],
+        ['Goal','See where the chain is fragile','Before something breaks'],
+        ['Main screens','Directory, Marketplace','Data page']
+      ],
+      challenge:'You suspect many members depend on very few suppliers or services, but you can’t see the whole picture.',
+      solution:'Reading the Directory stage by stage, together with open Needs and the business register, shows where the chain is thin.',
+      steps:[
+        {icon:'search', t:'Read the chain stage by stage', chip:'Directory → In the value chain',
+         s:'Filter each stage of the value chain and see how many organisations appear.',
+         how:['In '+u('Directory')+', set '+u('Where')+' to your area.','Tick one stage under '+u('In the value chain')+'.','Switch to '+u('Map')+' and count.','Repeat for every stage.'],
+         note:'Do the same under '+u('Supporting the chain')+'. A missing service can be as fragile as a missing stage.'},
+        {icon:'link', t:'See who depends on whom', chip:'Profile → Connections',
+         s:'Read the Connections on the profiles of organisations that seem to serve many others.',
+         how:['Open the profile.','Read '+u('Connections')+' and the type of each.'],
+         note:'Only public Connections show. Ask members as well.'},
+        {icon:'post', t:'Look for Needs nobody answers', chip:'Marketplace → Wanted',
+         s:'Needs that stay open for a long time can point to a gap.',
+         how:['In '+u('Marketplace')+', set '+u('Wanted')+'.','Search by keyword.','Note how long each Need has been open.'],
+         note:'An open Need is a sign of a gap, not proof. Ask whether it was solved elsewhere.'},
+        {icon:'database', t:'Compare with the business register', chip:'Data page',
+         s:'Check whether the register shows organisations that could fill the gap but aren’t on FABRIX.',
+         how:['Open the '+u('Data')+' page.','Show the register next to the FABRIX network.','Note possible alternatives.'],
+         note:'Where FABRIX and the register disagree is useful in itself: it shows where your map is incomplete.'},
+        {icon:'refresh', t:'Check on the ground and repeat', chip:'Messages · Events',
+         s:'Talk to members about what you found, and check again in a few months.',
+         how:['Message the organisations involved.','Raise the topic at a members’ event.','Note today’s figures and compare later.'],
+         note:'Present findings as questions, never as a ranking of who is weak.'}
+      ],
+      chainTitle:'Finding a weak link',
+      nodes:[
+        ['search','d1','Directory','Shows each stage','How many organisations per stage.'],
+        ['post','d2','Open Needs','Show unmet demand','Requests nobody has answered.'],
+        ['database','d4','Business register','Shows alternatives','Organisations not yet on FABRIX.'],
+        ['user','d3','Facilitator','Checks and acts','Turns findings into questions for members.']
+      ],
+      benefits:[
+        ['bars','d1','Weak links in view','Thin stages show up one by one.'],
+        ['info','d2','An early warning','Raise issues before something breaks.'],
+        ['refresh','d4','A trend to follow','Repeating the check shows the direction.']
+      ]
+    }
+  );
+
+  /* ---------- Viewer ---------- */
+  CASES.push(
+    {
+      id:'v1', role:'view', code:'V1', short:'Get to know a local ecosystem before acting',
+      lede:'Explore the Directory, profiles, open Needs and events before designing a programme or support measure.',
+      persona:[
+        ['Role','Viewer','Account without an organisation'],
+        ['Goal','A picture of the local ecosystem','Before designing support'],
+        ['Main screens','Directory, Marketplace','Events']
+      ],
+      challenge:'Official statistics count companies by sector code. They say little about who does what, where, and what they need.',
+      solution:'FABRIX lets you see which organisations are active, what they say they do and need, and who already brings them together.',
+      steps:[
+        {icon:'user', t:'Sign up without an organisation', chip:'Sign up',
+         s:'A personal account lets you search the Directory. You don’t need to join an organisation.',
+         how:['Sign up with email and password.','Skip creating or claiming an organisation.','Open '+u('Directory')+'.'],
+         note:'Without an organisation you can read and search everything, but you can’t publish, connect or send messages.'},
+        {icon:'search', t:'See who is active', chip:'Directory → In the value chain',
+         s:'Filter the organisations by stage and area.',
+         how:['In '+u('Where')+', choose the country and use the map.','Tick the value-chain stages you are interested in.','Switch to '+u('Map')+'.','Compare '+u('On FABRIX')+' with '+u('Claimable')+'.'],
+         note:'Without an organisation there is no home location, so set the area with the country and the map.'},
+        {icon:'eye', t:'Read the profiles', chip:'Directory → Profile',
+         s:'See what organisations do, what they list and which networks they belong to.',
+         how:['Open a profile.','Read '+u('About')+', '+u('Listings')+' and '+u('Connections')+'.','Note the networks under '+u('In the networks of')+'.'],
+         note:'You only see what each organisation makes public. Figures such as turnover or staff are never shown.'},
+        {icon:'post', t:'Read open Needs', chip:'Marketplace → Wanted',
+         s:'See what organisations are asking for.',
+         how:['In '+u('Marketplace')+', set '+u('Wanted')+'.','Filter by '+u('Activity')+'.','Note requests that come up more than once.'],
+         note:'A few Needs are a hint, not a survey. Use them as questions to ask.'},
+        {icon:'calendar', t:'Find who brings people together', chip:'Events → Past',
+         s:'See who organises events, and contact them before designing anything.',
+         how:['Open '+u('Events')+' and set '+u('When')+' to '+u('Past')+'.','Note who organises.','Use the contact details on their profile.'],
+         note:'As a Viewer you can’t use '+u('Message')+'. Use the email or phone on the profile.'}
+      ],
+      chainTitle:'From the map to better-aimed support',
+      nodes:[
+        ['org','d1','Organisations','Describe themselves','Say what they do and need.'],
+        ['people','d2','Facilitators','Know the people','Run events and know the members.'],
+        ['eye','d3','Viewer','Reads before acting','Builds a picture, then talks to people.'],
+        ['target','d4','Support measure','Better aimed','Based on what organisations say.']
+      ],
+      benefits:[
+        ['eye','d1','A view statistics miss','Who does what, in their own words.'],
+        ['people','d2','The right first contact','Find who already works with them.'],
+        ['info','d4','Better questions','Arrive at meetings knowing what to ask.']
+      ]
+    },
+    {
+      id:'v2', role:'view', code:'V2', short:'Work with the data behind the map',
+      lede:'Use the Data page, request a dataset and read each figure against the number of organisations behind it.',
+      persona:[
+        ['Role','Viewer','With access to the Data page'],
+        ['Goal','Reliable data on local firms','With a clear sample'],
+        ['Main screens','Data page','Directory']
+      ],
+      challenge:'Official figures give totals by region, not where firms are or what they do. You need to know what platform data covers before you use it.',
+      solution:'The Data page shows business registers and the FABRIX network on one map, explains each source and lets you request a dataset.',
+      steps:[
+        {icon:'database', t:'Open the Data page', chip:'Resources → User manual → Data',
+         s:'The Data page has no entry in the sidebar. Reach it from the user manual.',
+         how:['Open '+u('Resources → User manual')+' and follow the link to the Data page, or add /data to the platform address.','Read the introduction.'],
+         note:'Organisation accounts see the presentation; the interactive map is for facilitators, researchers and administrators.'},
+        {icon:'info', t:'Check what each source covers', chip:'Data page → Sources',
+         s:'Note the unit, years and size of each source before using it.',
+         how:['Read the description of each register.','Note what it counts: companies, establishments or platform profiles.','Note the years it covers.'],
+         note:'The sources count different things. Don’t add them up or compare them as if they were the same.'},
+        {icon:'map', t:'Explore the map', chip:'Data page → Map',
+         s:'Show a register and the FABRIX network together and see where they agree.',
+         how:['Turn on a register layer.','Add the FABRIX network.','Zoom in and note where they differ.'],
+         note:'Where FABRIX and the register disagree is a finding in itself, not an error.'},
+        {icon:'message', t:'Request a dataset', chip:'Data page → Request',
+         s:'Ask the FABRIX team for the data you need.',
+         how:['Use the request option on the Data page.','Explain your purpose, the area and how you will store the data.','Wait for the team’s reply.'],
+         note:'Platform data is shared aggregated and anonymised: no individual figures and no list of who works with whom.'},
+        {icon:'bars', t:'Read each figure against its sample', chip:'Directory → Status',
+         s:'Before using a figure, check how many organisations are behind it.',
+         how:['Check how many profiles are managed and how many still Claimable.','Count how many are in your area.','State that number next to every figure.'],
+         note:'The Data page and the Directory may use “on FABRIX” for different totals. Say which you mean.'}
+      ],
+      chainTitle:'From records to a careful conclusion',
+      nodes:[
+        ['database','d1','Business register','Counts registered firms','Complete for registered firms, but says little about what they do.'],
+        ['map','d2','FABRIX network','Counts its users','Detailed on what members do; covers only them.'],
+        ['eye','d3','Viewer','Compares the two','Reads both with their samples in mind.'],
+        ['check','d4','Conclusion','Holds up','Claims only what the sample allows.']
+      ],
+      benefits:[
+        ['map','d1','Firms on a map','Registers and network side by side.'],
+        ['database','d2','Data on request','A dataset for your question.'],
+        ['badge','d4','Honest figures','Every number comes with its sample.']
+      ]
+    },
+    {
+      id:'v3', role:'view', code:'V3', short:'From observer to participant',
+      lede:'If you have been browsing as a consultant, training centre or funder, create or claim your organisation and start publishing services or events.',
+      persona:[
+        ['Role','Viewer, then Owner','Of your organisation’s profile'],
+        ['Goal','Take part in the network','Offer services and events'],
+        ['Main screens','Directory, Marketplace','Events, Messages']
+      ],
+      challenge:'As a Viewer you can read everything, but you can’t publish, connect or reply. Organisations asking for help like yours never hear from you.',
+      solution:'Creating or claiming an organisation turns your account into a working profile. You can list services, publish events and answer Needs.',
+      steps:[
+        {icon:'search', t:'Check if your organisation is listed', chip:'Directory → Search organisations',
+         s:'A partner may already have added it.',
+         how:['In '+u('Directory')+', set '+u('Where')+' to '+u('Everywhere')+' and search the name.','If it is Claimable, click '+u('Claim this profile')+'.','If not, go to the next step.'],
+         note:'Try different spellings first. A duplicate profile makes both harder to find.'},
+        {icon:'plus', t:'Create your organisation', chip:'Organisation selector → Add an organisation',
+         s:'Create the profile and fill in the essentials.',
+         how:['Open the organisation selector and choose '+u('Add an organisation')+'.','In '+u('A · Identity')+', add the name, address, contact and VAT number.','In '+u('B · What you do')+', tick your supporting roles.','Check that the ring shows '+u('5/5')+'.'],
+         note:'You need the VAT number to publish on the Marketplace. As creator you become the Owner.'},
+        {icon:'post', t:'List your services', chip:'Marketplace → Add a listing → I’m offering this',
+         s:'Describe what you offer, to whom and how.',
+         how:['Click '+u('Add a listing')+' and choose '+u('I’m offering this')+'.','Pick '+u('Services')+' and a '+u('Category')+'.','Write a clear title and description.','Click '+u('Publish listing')+'.'],
+         note:'Be concrete: what, for whom and how long. Avoid asterisks and links; they show as plain text.'},
+        {icon:'calendar', t:'Publish an event', chip:'Events → Add an event',
+         s:'A training session, webinar or open call.',
+         how:['Click '+u('Add an event')+' and fill in the details.','Add the address, or switch on '+u('This one happens online')+' and paste the link.','Click '+u('Publish event')+'.'],
+         note:'Online links are public.'},
+        {icon:'message', t:'Answer Needs that fit', chip:'Marketplace → Wanted',
+         s:'Write to organisations that have asked for what you offer.',
+         how:['In '+u('Marketplace')+', set '+u('Wanted')+'.','Open a Need and click '+u('Contact [organisation]')+'.','Write about their need, not your brochure.'],
+         note:'Only write about what an organisation has asked for. Unrequested sales messages damage trust in the network.'}
+      ],
+      chainTitle:'From reading to taking part',
+      nodes:[
+        ['eye','d1','Viewer','Reads the network','Learns who is active and what they need.'],
+        ['org','d3','Your organisation','Joins','Gets a profile, listings and events.'],
+        ['post','d2','Organisation with a Need','Asks for help','Gets a relevant answer.'],
+        ['calendar','d4','Event attendees','Learn together','Join your session and follow up.']
+      ],
+      benefits:[
+        ['eye','d1','A visible offer','Your services appear where others look.'],
+        ['message','d2','Answer real Needs','Write to organisations that asked.'],
+        ['people','d4','A place in the network','Move from watching to taking part.']
+      ]
+    }
+  );
+
+  var groups = document.getElementById('groups');
+  var main = document.getElementById('main');
+  var WORDS = ['','one','two','three','four','five','six','seven','eight'];
+
+  function roleOf(c){ for (var i = 0; i < ROLES.length; i++) { if (ROLES[i].key === c.role) return ROLES[i]; } return ROLES[0]; }
+  function textLen(s){ return s.replace(/&amp;/g,'&').length; }
+
+  groups.innerHTML = ROLES.map(function(r){
+    var items = CASES.filter(function(c){ return c.role === r.key; });
+    return '<div class="group"><p class="group-label">' + r.label + '</p><ul class="cases">' +
+      items.map(function(c){
+        return '<li><a class="case-link" href="#' + c.id + '" data-id="' + c.id + '">' +
+          '<span class="case-code display">' + c.code + '</span>' +
+          '<span><span class="case-title">' + c.short + '</span></span></a></li>';
+      }).join('') + '</ul></div>';
+  }).join('');
+
+  function render(c){
+    var i = CASES.indexOf(c);
+    var prev = CASES[i-1], next = CASES[i+1];
+    var role = roleOf(c);
+    var html = '';
+
+    html += '<section class="hero" aria-labelledby="title"><div>' +
+            '<h1 id="title" class="display" tabindex="-1">' + c.short + '</h1>' +
+      '<p class="lede">' + c.lede + '</p>' +
+      '<dl class="persona">' + c.persona.map(function(p){
+        return '<div><dt>' + p[0] + '</dt><dd>' + p[1] + '<span>' + p[2] + '</span></dd></div>';
+      }).join('') + '</dl></div>' +
+      '<div class="frame"><article class="challenge"><span class="label">The challenge</span><p>' + c.challenge + '</p></article>' +
+      '<article class="solution"><span class="label">How can FABRIX solve it?</span><p>' + c.solution + '</p></article></div></section>';
+
+    html += '<section aria-labelledby="journey"><div class="section-head"><div>' +
+      '<h2 id="journey" class="display">How to do it in ' + WORDS[c.steps.length] + ' steps</h2>' +
+      '<p>Open a step to see exactly what to click in FABRIX.</p></div>' +
+      '<button class="toggle-all" type="button" id="toggleAll" aria-controls="steps">Expand all steps</button></div>' +
+      '<div class="steps" id="steps">' + c.steps.map(function(s, n){
+        return '<details class="step"><summary>' +
+          '<span class="num display">' + (n+1) + '</span>' +
+          '<h3>' + s.t + '</h3><span class="chip">' + s.chip + '</span>' + CHEV + '</summary>' +
+          '<div class="step-body"><p class="summary-text">' + s.s + '</p>' +
+          '<div><h4>How to do it</h4><ol>' + s.how.map(function(h){ return '<li>' + h + '</li>'; }).join('') + '</ol></div>' +
+          '<div class="note"><strong>Good to know</strong>' + s.note + '</div></div></details>';
+      }).join('') + '</div></section>';
+
+    html += '<section class="loop" aria-labelledby="loop"><h2 id="loop" class="display">' + c.chainTitle + '</h2>' +
+      '<p class="hint">Open each link to see its part.</p><div class="nodes">' +
+      c.nodes.map(function(nd){
+        return '<details class="node"><summary><span class="dot ' + nd[1] + '">' + svg(nd[0]) + '</span>' +
+          '<span class="nm">' + nd[2] + CHEV + '</span><span class="rl">' + nd[3] + '</span></summary>' +
+          '<div class="more">' + nd[4] + '</div></details>';
+      }).join('') + '</div>' +
+      '<div class="gains"><h3>What you have gained</h3><div class="gain-list">' + c.benefits.map(function(b){
+        return '<div class="gain"><span class="badge ' + b[1] + '">' + svg(b[0]) + '</span><div><strong>' + b[2] + '</strong><p>' + b[3] + '</p></div></div>';
+      }).join('') + '</div></div></section>';
+
+    html += '<nav class="pager" aria-label="Other use cases">' +
+      (prev ? '<a href="#' + prev.id + '"><span class="dir">Previous case</span><span class="t">' + prev.code + ' ' + prev.short + '</span></a>' : '') +
+      (next ? '<a class="next" href="#' + next.id + '"><span class="dir">Next case</span><span class="t">' + next.code + ' ' + next.short + '</span></a>' : '') +
+      '</nav>';
+
+    html += '<footer><span>Hypothetical case based on how the FABRIX platform actually works · Horizon Europe project</span><strong>platform.fabrixproject.eu</strong></footer>';
+
+    main.innerHTML = html;
+    document.title = 'FABRIX use case ' + c.code + ': ' + c.short.replace(/&amp;/g,'&');
+
+    Array.prototype.forEach.call(groups.querySelectorAll('.case-link'), function(a){
+      if (a.getAttribute('data-id') === c.id) {
+        a.setAttribute('aria-current','page');
+        if (a.scrollIntoView && window.matchMedia('(max-width: 900px)').matches) {
+          a.scrollIntoView({block:'nearest', inline:'nearest'});
+        }
+      } else {
+        a.removeAttribute('aria-current');
+      }
+    });
+
+    var btn = document.getElementById('toggleAll');
+    var steps = Array.prototype.slice.call(main.querySelectorAll('#steps details'));
+    function sync(){
+      var allOpen = steps.every(function(d){ return d.open; });
+      btn.textContent = allOpen ? 'Collapse all steps' : 'Expand all steps';
+      btn.setAttribute('aria-expanded', allOpen ? 'true' : 'false');
+    }
+    btn.addEventListener('click', function(){
+      var allOpen = steps.every(function(d){ return d.open; });
+      steps.forEach(function(d){ d.open = !allOpen; });
+      sync();
+    });
+    steps.forEach(function(d){ d.addEventListener('toggle', sync); });
+    sync();
+  }
+
+  function current(){
+    var h = (location.hash || '').replace('#','');
+    for (var i = 0; i < CASES.length; i++) { if (CASES[i].id === h) return CASES[i]; }
+    return CASES[0];
+  }
+
+  var first = true;
+  function route(){
+    render(current());
+    if (!first) {
+      window.scrollTo(0, 0);
+      var h1 = document.getElementById('title');
+      if (h1) { try { h1.focus({preventScroll:true}); } catch(e) { h1.focus(); } }
+    }
+    first = false;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+</body>
+</html>

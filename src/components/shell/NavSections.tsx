@@ -9,6 +9,7 @@ import {
   FolderKanban,
   Home,
   LayoutDashboard,
+  Lightbulb,
   Map,
   MessageSquare,
   Network,
@@ -97,6 +98,7 @@ export function NavSections({ me, currentOrg, counts }: NavSectionsProps) {
 
       <Group label="Resources">
         <NavLink to="/manual" icon={BookOpen}>User manual</NavLink>
+        <NavLink to="/use-cases" icon={Lightbulb}>Use cases</NavLink>
         {canSeeCityData(me) && <NavLink to="/data/map" icon={Database}>Data</NavLink>}
       </Group>
 

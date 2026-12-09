@@ -53,6 +53,8 @@ import { Route as OpenManualPageRouteImport } from './routes/_open/manual/$page'
 import { Route as OpenMarketplaceIndexRouteImport } from './routes/_open/marketplace/index'
 import { Route as OpenMarketplaceIdRouteImport } from './routes/_open/marketplace/$id'
 import { Route as OpenOrganizationsIdRouteImport } from './routes/_open/organizations/$id'
+import { Route as OpenUseCasesIndexRouteImport } from './routes/_open/use-cases/index'
+import { Route as OpenUseCasesCaseRouteImport } from './routes/_open/use-cases/$case'
 import { Route as AuthOrgSlugAssessmentsIndexRouteImport } from './routes/_auth/$orgSlug/assessments/index'
 import { Route as AuthOrgSlugAssessmentsFormKeyRouteImport } from './routes/_auth/$orgSlug/assessments/$formKey'
 import { Route as AuthOrgSlugSettingsMembersRouteImport } from './routes/_auth/$orgSlug/settings/members'
@@ -280,6 +282,16 @@ const OpenOrganizationsIdRoute = OpenOrganizationsIdRouteImport.update({
   path: '/organizations/$id',
   getParentRoute: () => OpenRoute,
 } as any)
+const OpenUseCasesIndexRoute = OpenUseCasesIndexRouteImport.update({
+  id: '/use-cases/',
+  path: '/use-cases/',
+  getParentRoute: () => OpenRoute,
+} as any)
+const OpenUseCasesCaseRoute = OpenUseCasesCaseRouteImport.update({
+  id: '/use-cases/$case',
+  path: '/use-cases/$case',
+  getParentRoute: () => OpenRoute,
+} as any)
 const AuthOrgSlugAssessmentsIndexRoute =
   AuthOrgSlugAssessmentsIndexRouteImport.update({
     id: '/assessments/',
@@ -360,11 +372,13 @@ export interface FileRoutesByFullPath {
   '/manual/$page': typeof OpenManualPageRoute
   '/marketplace/$id': typeof OpenMarketplaceIdRoute
   '/organizations/$id': typeof OpenOrganizationsIdRoute
+  '/use-cases/$case': typeof OpenUseCasesCaseRoute
   '/admin/': typeof AuthAdminIndexRoute
   '/facilitator/': typeof AuthFacilitatorIndexRoute
   '/events/': typeof OpenEventsIndexRoute
   '/manual/': typeof OpenManualIndexRoute
   '/marketplace/': typeof OpenMarketplaceIndexRoute
+  '/use-cases/': typeof OpenUseCasesIndexRoute
   '/$orgSlug/assessments/$formKey': typeof AuthOrgSlugAssessmentsFormKeyRoute
   '/$orgSlug/settings/members': typeof AuthOrgSlugSettingsMembersRoute
   '/marketplace/$id/edit': typeof AuthMarketplaceIdEditRoute
@@ -408,11 +422,13 @@ export interface FileRoutesByTo {
   '/manual/$page': typeof OpenManualPageRoute
   '/marketplace/$id': typeof OpenMarketplaceIdRoute
   '/organizations/$id': typeof OpenOrganizationsIdRoute
+  '/use-cases/$case': typeof OpenUseCasesCaseRoute
   '/admin': typeof AuthAdminIndexRoute
   '/facilitator': typeof AuthFacilitatorIndexRoute
   '/events': typeof OpenEventsIndexRoute
   '/manual': typeof OpenManualIndexRoute
   '/marketplace': typeof OpenMarketplaceIndexRoute
+  '/use-cases': typeof OpenUseCasesIndexRoute
   '/$orgSlug/assessments/$formKey': typeof AuthOrgSlugAssessmentsFormKeyRoute
   '/$orgSlug/settings/members': typeof AuthOrgSlugSettingsMembersRoute
   '/marketplace/$id/edit': typeof AuthMarketplaceIdEditRoute
@@ -462,11 +478,13 @@ export interface FileRoutesById {
   '/_open/manual/$page': typeof OpenManualPageRoute
   '/_open/marketplace/$id': typeof OpenMarketplaceIdRoute
   '/_open/organizations/$id': typeof OpenOrganizationsIdRoute
+  '/_open/use-cases/$case': typeof OpenUseCasesCaseRoute
   '/_auth/admin/': typeof AuthAdminIndexRoute
   '/_auth/facilitator/': typeof AuthFacilitatorIndexRoute
   '/_open/events/': typeof OpenEventsIndexRoute
   '/_open/manual/': typeof OpenManualIndexRoute
   '/_open/marketplace/': typeof OpenMarketplaceIndexRoute
+  '/_open/use-cases/': typeof OpenUseCasesIndexRoute
   '/_auth/$orgSlug/assessments/$formKey': typeof AuthOrgSlugAssessmentsFormKeyRoute
   '/_auth/$orgSlug/settings/members': typeof AuthOrgSlugSettingsMembersRoute
   '/_auth/marketplace/$id/edit': typeof AuthMarketplaceIdEditRoute
@@ -515,11 +533,13 @@ export interface FileRouteTypes {
     | '/manual/$page'
     | '/marketplace/$id'
     | '/organizations/$id'
+    | '/use-cases/$case'
     | '/admin/'
     | '/facilitator/'
     | '/events/'
     | '/manual/'
     | '/marketplace/'
+    | '/use-cases/'
     | '/$orgSlug/assessments/$formKey'
     | '/$orgSlug/settings/members'
     | '/marketplace/$id/edit'
@@ -563,11 +583,13 @@ export interface FileRouteTypes {
     | '/manual/$page'
     | '/marketplace/$id'
     | '/organizations/$id'
+    | '/use-cases/$case'
     | '/admin'
     | '/facilitator'
     | '/events'
     | '/manual'
     | '/marketplace'
+    | '/use-cases'
     | '/$orgSlug/assessments/$formKey'
     | '/$orgSlug/settings/members'
     | '/marketplace/$id/edit'
@@ -616,11 +638,13 @@ export interface FileRouteTypes {
     | '/_open/manual/$page'
     | '/_open/marketplace/$id'
     | '/_open/organizations/$id'
+    | '/_open/use-cases/$case'
     | '/_auth/admin/'
     | '/_auth/facilitator/'
     | '/_open/events/'
     | '/_open/manual/'
     | '/_open/marketplace/'
+    | '/_open/use-cases/'
     | '/_auth/$orgSlug/assessments/$formKey'
     | '/_auth/$orgSlug/settings/members'
     | '/_auth/marketplace/$id/edit'
@@ -956,6 +980,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OpenOrganizationsIdRouteImport
       parentRoute: typeof OpenRoute
     }
+    '/_open/use-cases/': {
+      id: '/_open/use-cases/'
+      path: '/use-cases'
+      fullPath: '/use-cases/'
+      preLoaderRoute: typeof OpenUseCasesIndexRouteImport
+      parentRoute: typeof OpenRoute
+    }
+    '/_open/use-cases/$case': {
+      id: '/_open/use-cases/$case'
+      path: '/use-cases/$case'
+      fullPath: '/use-cases/$case'
+      preLoaderRoute: typeof OpenUseCasesCaseRouteImport
+      parentRoute: typeof OpenRoute
+    }
     '/_auth/$orgSlug/assessments/': {
       id: '/_auth/$orgSlug/assessments/'
       path: '/assessments'
@@ -1126,9 +1164,11 @@ interface OpenRouteChildren {
   OpenManualPageRoute: typeof OpenManualPageRoute
   OpenMarketplaceIdRoute: typeof OpenMarketplaceIdRoute
   OpenOrganizationsIdRoute: typeof OpenOrganizationsIdRoute
+  OpenUseCasesCaseRoute: typeof OpenUseCasesCaseRoute
   OpenEventsIndexRoute: typeof OpenEventsIndexRoute
   OpenManualIndexRoute: typeof OpenManualIndexRoute
   OpenMarketplaceIndexRoute: typeof OpenMarketplaceIndexRoute
+  OpenUseCasesIndexRoute: typeof OpenUseCasesIndexRoute
 }
 
 const OpenRouteChildren: OpenRouteChildren = {
@@ -1137,9 +1177,11 @@ const OpenRouteChildren: OpenRouteChildren = {
   OpenManualPageRoute: OpenManualPageRoute,
   OpenMarketplaceIdRoute: OpenMarketplaceIdRoute,
   OpenOrganizationsIdRoute: OpenOrganizationsIdRoute,
+  OpenUseCasesCaseRoute: OpenUseCasesCaseRoute,
   OpenEventsIndexRoute: OpenEventsIndexRoute,
   OpenManualIndexRoute: OpenManualIndexRoute,
   OpenMarketplaceIndexRoute: OpenMarketplaceIndexRoute,
+  OpenUseCasesIndexRoute: OpenUseCasesIndexRoute,
 }
 
 const OpenRouteWithChildren = OpenRoute._addFileChildren(OpenRouteChildren)
